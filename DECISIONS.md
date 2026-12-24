@@ -36,3 +36,8 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 **Chose:** one branch and PR per task group, a fresh-context review before each merge, and GitHub Actions (lint, typecheck, test, build) required on `main`.
 **Rejected:** fanning out the UI group to worktree subagents.
 **Why:** the sim → renderer → controls chain is mostly sequential and shares `src/ui/`, so parallel worktrees would mostly add merge work.
+
+## D-008 · 2026-12-24 · Sim fixes live behind `legacyCompat` *(confirmed by Evan 2026-12-24)*
+**Chose:** the TS `Sim` takes `{ legacyCompat: boolean }`. Golden runs pass `true` and keep each logged bug; the page passes `false`. Each fix is a DECISIONS entry, a branch on the flag, and a unit test of the fixed behavior. This refines D-005 for the sim.
+**Rejected:** a patched copy of legacy as a second oracle (two oracles to keep in sync); dropping scenarios a fix touches (loses coverage).
+**Why:** review of PR #1 found that any sim fix shifts every later step, so one fix would turn a scenario's exact-match golden red for good. The flag keeps full coverage. Cost: legacy branches stay in production code, one per fix.

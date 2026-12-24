@@ -85,23 +85,54 @@ Changes from the artifact, all chosen in the interview:
   - `src/styles.css`: the artifact's CSS, ported verbatim apart from the swatch classes.
   - `test/golden/`: recordings taken from the legacy page.
 - **Sim oracle.** The harness pulls the `<script id="sim">` block out of `legacy/index.html`,
-  evaluates it in a `node:vm` context, and drives `Sim` with a seeded generator. Scenarios:
-  each of the six scenes with the fix off and on, slider changes mid-run (including the
-  loop's car-count change), pokes, and the ramp meter and signal timing. It records each
-  car's id, lane, x, y, v, acc and flags, plus `stats()`, at fixed step indexes. The TS
-  `Sim` must match them exactly (`toStrictEqual` on floats). That holds only if the port
-  keeps the original order of floating-point operations, which is the point.
-- **Page oracle.** A jsdom harness loads the whole legacy page with a seeded `Math.random`, a
-  manual `requestAnimationFrame`, a fixed `performance.now`, and a recording 2D-canvas stub.
+  evaluates it in a `node:vm` context with `;({Sim, SCENES, A, B, GAP, CAR, CYCLE})` appended
+  (top-level `const`/`class` are lexical, not context properties), and drives `Sim` with a
+  seeded generator. Steps are chunked the way the page chunks them (`h = min(.07, s)`), so the
+  float accumulation in `t` matches real use. Scenarios: each of the six scenes with the fix off
+  and on, the fix toggled mid-run, slider changes mid-run (including the loop's car-count
+  change), and pokes. Every step is checked; the stored golden keeps a snapshot every N steps
+  plus a running hash of every step. A snapshot is an explicit projection, applied the same way
+  to both sides: `id, lane, y, x, v, acc, len, k, hold, brake, steady, go, from` (missing keys
+  normalized to `null`, `-0` kept distinct by encoding with `Object.is`), plus `t`, `stats()`
+  and the counters. Records are JSON round-tripped before comparing, so cross-realm objects
+  compare cleanly. The TS `Sim` must match exactly. That holds only if the port keeps the
+  original order of floating-point operations, `rnd()` calls and iteration: `for…in` over
+  integer-like lane keys runs in ascending order (0, 1, 2, 9), and the TS port must reproduce
+  that, not insertion order.
+- **Sim fixes vs. the oracle (D-008).** The TS `Sim` takes `{ legacyCompat: boolean }`. Golden
+  runs set it `true`, which keeps every logged bug; the page sets it `false`. Each fix is a
+  DECISIONS entry, a branch on `legacyCompat`, and a unit test of the fixed behavior.
+- **Page oracle.** One jsdom harness boots both pages under the same stubs. Both run as
+  classic scripts inside jsdom's own realm: the legacy page as it is, and the TS page bundled
+  to a single IIFE and inlined in place of its module script, with its CSS inlined as well
+  (federal-budget's boot contract). Every stub is installed in `beforeParse` on `dom.window`,
+  before any script runs:
+  - a seeded `window.Math.random`; manual `requestAnimationFrame`; fixed `performance.now`;
+  - layout: `clientWidth`/`clientHeight` on `#road` and `#curve`, `innerWidth`, `innerHeight`,
+    `devicePixelRatio`, and `getBoundingClientRect` for the tap-to-brake hit test. Two widths
+    (≥ 520 and < 520), because `laneH`, `H` and `TH` branch on `W < 520` in script;
+  - `ResizeObserver`, `MutationObserver` passthrough, and `matchMedia` (dark, reduced motion);
+  - `getComputedStyle(root).colorScheme`, driven by `data-theme`, because jsdom doesn't compute it;
+  - a recording 2D context on every canvas, including the offscreen one: method calls *and*
+    property sets (`fillStyle`, `strokeStyle`, `globalAlpha`, `font`, `lineWidth`), a
+    deterministic `measureText`, and `roundRect`;
+  - a real `url` (`http://localhost/#<scene>`) so `localStorage` and the hash work.
+
   For each scenario and control sequence it records the visible text (watch, cause, cure,
-  button labels, slider outputs, stats), the SVG curve markup, and the canvas call trace for
-  scenery, road and trail. The TS page must reproduce them.
+  button labels and pressed states, slider outputs, stats), the SVG curve markup, and the canvas
+  call traces for scenery, road and trail. The TS page must reproduce them.
 - **Hosting:** a Cloudflare Worker that serves `dist/` as static assets, with no Worker script,
   connected to GitHub through Workers Builds. `main` deploys to production; PRs get preview URLs
   (`previews: {}`, as in fill-lake-mead D-009). `wrangler.jsonc` routes
   `traffic-jam.evanappel.me` as a custom domain. No API token is stored anywhere. `public/_headers`
   sets a strict CSP (self plus the analytics beacon), HSTS, nosniff, a referrer policy and
   `frame-ancestors 'none'`.
+- **CSP guard.** A build-output test scans `dist/` for inline `<script>` or `<style>`, `style=`
+  and `on*=` attributes, and `data:` URLs. Vite's `assetsInlineLimit` is `0`, so fonts and icons
+  stay files that `'self'` allows.
+- **Node:** pinned in `.node-version` and `engines`, so goldens recorded on one V8 run on the
+  same V8 in CI and Workers Builds. `tsconfig` targets ES2022, so `**` is never downleveled.
+- **og:image:** a hand-written SVG card rendered to PNG at build-prep time with `@resvg/resvg-js`.
 - **CI:** a GitHub Actions workflow runs lint, typecheck, tests and build, and is a required
   status check on `main` (D-007).
 
@@ -118,5 +149,6 @@ are the check.
 - [ ] Unit tests, Biome and `tsc` green; prek hooks installed; CI required on `main`.
 - [ ] `https://traffic-jam.evanappel.me` serves the build over HTTPS (curl-verified: 200,
       title, security headers, font and assets served from self).
+- [ ] Evan has looked at a PR preview URL on a phone and a desktop.
 - [ ] `*.workers.dev` origin status recorded in `project.toml`.
 - [ ] `project.toml`, README and the domain atlas updated; enki card PR opened.

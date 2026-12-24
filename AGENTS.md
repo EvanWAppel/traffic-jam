@@ -19,7 +19,9 @@ orchestrator's brief: stop and report the question instead.
 
 - TypeScript, not Python: pnpm, Vitest, Biome, `tsc --noEmit`, prek.
 - `legacy/index.html` is the frozen oracle. Never edit it. The TS build must match its goldens.
-- Port the sim's arithmetic in its original operation order; the goldens compare floats exactly.
+- Port the sim in its original order of floating-point operations, `rnd()` calls and iteration
+  (`for…in` over lane keys is ascending: 0, 1, 2, 9). The goldens compare floats exactly.
+- Sim bug fixes branch on `legacyCompat` (D-008); golden runs keep the legacy behavior.
 
 <!-- The ROCRLL standing-rules block goes below, injected and kept current by
      `factotum recl-sync`. Don't edit it by hand. -->
