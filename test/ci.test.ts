@@ -22,6 +22,17 @@ describe("CI workflow", () => {
     expect(pkg.engines.node).toBe(read(".node-version").trim());
   });
 
+  it("runs on the pinned Node, so goldens are never recorded on another V8", () => {
+    expect(process.versions.node).toBe(read(".node-version").trim());
+  });
+
+  it("lets setup-node read only .node-version", () => {
+    // A node-version: key would override node-version-file and slip past the pin.
+    const ci = read(".github/workflows/ci.yml");
+    expect(ci).toMatch(/node-version-file: \.node-version/);
+    expect(ci).not.toMatch(/node-version:/);
+  });
+
   it("pins every action to a full commit SHA", () => {
     const uses = [...read(".github/workflows/ci.yml").matchAll(/uses: (\S+)/g)].map((m) => m[1]);
     expect(uses.length).toBeGreaterThan(0);
