@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Traffic jam</title>
+  <rect width="64" height="64" rx="12" fill="#ffcb05"/>
+  <rect y="22" width="64" height="20" fill="#25282a"/>
+  <rect x="4" y="27" width="14" height="10" rx="3" fill="#98a4a8"/>
+  <rect x="25" y="27" width="14" height="10" rx="3" fill="#ff8c3c"/>
+  <rect x="46" y="27" width="14" height="10" rx="3" fill="#ff3b25"/>
+</svg>

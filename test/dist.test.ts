@@ -1,0 +1,110 @@
+// @vitest-environment node
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { JSDOM } from "jsdom";
+import { build } from "vite";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { root } from "./helpers/paths";
+
+/** What `pnpm build` ships, built once into a temp dir. */
+let out = "";
+let doc: Document;
+const files = (dir = out): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)],
+  );
+const text = (ext: RegExp) =>
+  files()
+    .filter((f) => ext.test(f))
+    .map((f) => [f, readFileSync(f, "utf8")] as const);
+
+beforeAll(async () => {
+  out = mkdtempSync(join(tmpdir(), "tj-dist-"));
+  const env = process.env.NODE_ENV;
+  process.env.NODE_ENV = "production";
+  try {
+    await build({
+      root,
+      mode: "production",
+      logLevel: "silent",
+      build: { outDir: out, emptyOutDir: true },
+    });
+  } finally {
+    process.env.NODE_ENV = env;
+  }
+  doc = new JSDOM(readFileSync(join(out, "index.html"), "utf8")).window.document;
+});
+afterAll(() => rmSync(out, { recursive: true, force: true }));
+
+describe("CSP guard: the build needs nothing a strict CSP blocks (T-P05)", () => {
+  it("has no inline scripts or style blocks", () => {
+    for (const s of doc.querySelectorAll("script"))
+      expect(s.getAttribute("src"), s.outerHTML).toBeTruthy();
+    expect(doc.querySelectorAll("style")).toHaveLength(0);
+  });
+
+  it("has no style= or on*= attributes", () => {
+    for (const el of doc.querySelectorAll("*"))
+      for (const a of el.getAttributeNames()) {
+        expect(a, el.outerHTML.slice(0, 80)).not.toBe("style");
+        expect(a, el.outerHTML.slice(0, 80)).not.toMatch(/^on/);
+      }
+  });
+
+  it("inlines no data: URLs and loads nothing third-party", () => {
+    for (const [f, t] of text(/\.(html|css|js)$/)) {
+      expect(t, f).not.toMatch(/data:/);
+      expect(t, f).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+    }
+  });
+});
+
+describe("launch polish", () => {
+  it("self-hosts Overpass in the four weights the page uses (T-P01)", () => {
+    const fonts = files().filter((f) => f.endsWith(".woff2"));
+    for (const w of [400, 600, 700, 900])
+      expect(
+        fonts.some((f) => f.includes(`latin-${w}-normal`)),
+        `weight ${w}`,
+      ).toBe(true);
+    const css = text(/\.css$/)
+      .map(([, t]) => t)
+      .join("");
+    expect(css).toMatch(/font-family:\s*Overpass/);
+  });
+
+  it("carries a description, social meta and a favicon (T-P02)", () => {
+    const meta = (k: string) =>
+      doc.querySelector(`meta[name="${k}"], meta[property="${k}"]`)?.getAttribute("content");
+    expect(meta("description")).toMatch(/traffic jam/i);
+    expect(meta("og:title")).toBe("How traffic jams start");
+    expect(meta("og:url")).toBe("https://traffic-jam.evanappel.me/");
+    expect(meta("og:image")).toBe("https://traffic-jam.evanappel.me/og.png");
+    expect(meta("twitter:card")).toBe("summary_large_image");
+    expect(doc.querySelector('link[rel="icon"]')?.getAttribute("href")).toBe("/favicon.svg");
+    expect(existsSync(join(out, "favicon.svg"))).toBe(true);
+  });
+
+  it("ships a 1200×630 og.png", () => {
+    const png = readFileSync(join(out, "og.png"));
+    expect(png.subarray(1, 4).toString()).toBe("PNG");
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toStrictEqual([1200, 630]);
+  });
+
+  it("ships strict security headers (T-P03)", () => {
+    const headers = readFileSync(join(out, "_headers"), "utf8");
+    const csp = headers.match(/Content-Security-Policy: (.*)/)?.[1] ?? "";
+    expect(csp).not.toMatch(/unsafe-/);
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("script-src 'self' https://static.cloudflareinsights.com");
+    expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com");
+    expect(csp).toContain("frame-ancestors 'none'");
+    for (const h of [
+      "Strict-Transport-Security: max-age=31536000",
+      "X-Content-Type-Options: nosniff",
+      "Referrer-Policy: strict-origin-when-cross-origin",
+    ])
+      expect(headers).toContain(h);
+  });
+});
