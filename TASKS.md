@@ -28,10 +28,10 @@ review before each merge to `main`. Deadline: live by Sunday 2026-12-27.
 - [x] T-O07 Fold in the PR #3 review: platform drift → quantized golden files, exact lockstep (D-009); chunk hashes + drift dump; script text out of `staticText`; a11y in the static check; frame timing, green light, ramp meter, params through restarts, edge controls; canvas width/height writes and the offscreen size logged; sorted canvas keys
 
 ## G3 · Sim (test-first, against goldens)
-- [ ] T-M01 `src/sim/constants.ts`, `scenes.ts`, `rng.ts`
-- [ ] T-M02 `src/sim/sim.ts`: the `Sim` class, typed; operation, `rnd()` and iteration order preserved (ascending lane keys); `legacyCompat` option (D-008)
-- [ ] T-M03 Sim golden test: TS matches every recorded scenario exactly
-- [ ] T-M04 Unit tests: `gapAt`/`speedAt` inverse, no bumper overlap, loop car count, signal cycle
+- [x] T-M01 `src/sim/constants.ts`, `scenes.ts` (the seeded PRNG lives in `test/helpers/rng.ts`; the page uses `Math.random`)
+- [x] T-M02 `src/sim/sim.ts`: the `Sim` class, typed; operation, `rnd()` and iteration order preserved (ascending lane keys); `legacyCompat` option (D-008)
+- [x] T-M03 Sim golden test: TS matches every recorded scenario exactly
+- [x] T-M04 Unit tests: `gapAt`/`speedAt` inverse, no bumper overlap, loop car count, signal cycle
 
 ## G4 · UI (test-first, against goldens)
 - [ ] T-U01 `src/styles.css` ported verbatim plus swatch classes (D-006); `index.html` shell
