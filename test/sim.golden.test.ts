@@ -1,4 +1,6 @@
 // @vitest-environment node
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SCENES } from "../src/sim/scenes";
 import { Sim } from "../src/sim/sim";
@@ -38,7 +40,10 @@ describe("TS sim reproduces the legacy sim", () => {
       if (got !== want[step - 1]) first = describeDiff(step, want[step - 1] ?? "", got);
     });
     expect(first).toBeNull();
-    await expect(`${encode(trace)}\n`).toMatchFileSnapshot(`./golden/sim/${sc.id}.json`);
+    expect(trace.steps).toBe(want.length);
+    // Read, never write: only the legacy golden test may record goldens.
+    const golden = readFileSync(resolve(import.meta.dirname, `golden/sim/${sc.id}.json`), "utf8");
+    expect(`${encode(trace)}\n`).toBe(golden);
   });
 });
 

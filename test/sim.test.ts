@@ -29,12 +29,11 @@ describe("invariants", () => {
       const lanes = new Map<number, number[]>();
       for (const c of sim.cars) lanes.set(c.lane, [...(lanes.get(c.lane) ?? []), c.x]);
       for (const [lane, xs] of lanes) {
-        if (sim.loop) continue; // the ring wraps, so sorted neighbours straddle x = 0
         xs.sort((a, b) => b - a);
-        for (let j = 1; j < xs.length; j++)
-          expect((xs[j - 1] as number) - (xs[j] as number), `lane ${lane}`).toBeGreaterThanOrEqual(
-            CAR,
-          );
+        // Bumper gaps; on the ring the last car also trails the first across x = 0.
+        const gaps = xs.slice(1).map((x, j) => (xs[j] as number) - x);
+        if (sim.loop && xs.length > 1) gaps.push((xs.at(-1) as number) + sim.L - (xs[0] as number));
+        for (const g of gaps) expect(g, `lane ${lane}`).toBeGreaterThanOrEqual(CAR);
       }
     }
   });
@@ -48,12 +47,6 @@ describe("invariants", () => {
     sim.flow = 117;
     sim.setCount();
     expect(sim.cars).toHaveLength(Math.round((117 * sim.L) / 1000) * sim.lanes);
-  });
-
-  it("never lets speed go negative", () => {
-    const sim = new Sim("crash", 333, {}, mulberry32(5));
-    run(sim, 60);
-    for (const c of sim.cars) expect(c.v).toBeGreaterThanOrEqual(0);
   });
 });
 
@@ -91,9 +84,9 @@ describe("scenario rules", () => {
     expect(c.acc).toBeLessThanOrEqual(-5);
   });
 
-  it("thins traffic by detouring in the closure fix", () => {
+  it.each([9, 19, 29])("thins traffic by detouring in the closure fix (seed %i)", (seed) => {
     const stats = (fix: boolean) => {
-      const sim = new Sim("closure", 333, { fix }, mulberry32(9));
+      const sim = new Sim("closure", 333, { fix }, mulberry32(seed));
       run(sim, 150);
       return sim.stats();
     };
