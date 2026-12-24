@@ -132,6 +132,57 @@ export const pageScenarios: PageScenario[] = [
     steps: [run(10), { click: '#unit button[data-k="mph"]' }, run(7)],
   },
   {
+    // Real frame timing: 60 Hz frames, then a long stall that the page clamps to 50 ms.
+    id: "frame-timing",
+    options: { ...DESK, seed: 36, hash: "#crash" },
+    steps: [
+      { frames: 30, ms: 16.7 },
+      { frames: 1, ms: 400 },
+      { frames: 12, ms: 16.7 },
+    ],
+  },
+  {
+    // Run the light through green, and the ramp meter through a release.
+    id: "light-cycle",
+    options: { ...DESK, seed: 37, hash: "#light" },
+    steps: [{ click: '#rate button[data-k="8"]' }, run(60), run(60), { click: "#fix" }, run(60)],
+  },
+  {
+    id: "ramp-meter",
+    options: { ...DESK, seed: 38, hash: "#ramp" },
+    steps: [{ click: "#fix" }, { click: '#rate button[data-k="8"]' }, run(40), run(40), run(40)],
+  },
+  {
+    // Start over and a restarting resize both keep the tuned params and the fix.
+    id: "params-survive-restart",
+    options: { ...DESK, seed: 39, hash: "#closure" },
+    steps: [
+      { input: "#flow", value: "1.3" },
+      { click: "#fix" },
+      run(5),
+      { click: "#again" },
+      run(5),
+      { input: "#T", value: "2" },
+      { resize: 900 },
+      run(5),
+    ],
+  },
+  {
+    id: "edge-controls",
+    options: { width: 600, dpr: 2, seed: 40, hash: "#gawk" },
+    steps: [
+      { click: '#rate button[data-k="1"]' },
+      run(10),
+      // 600 → 500 px keeps the 200 m road (no restart) but crosses the 520 px trail height.
+      { resize: 500 },
+      run(5),
+      { resize: 500 },
+      { hash: "#gawk" },
+      { tap: [5, 5] },
+      run(5),
+    ],
+  },
+  {
     id: "narrow-dpr1",
     options: { width: 700, dpr: 1, seed: 35, hash: "#light" },
     steps: [run(30)],

@@ -41,3 +41,8 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 **Chose:** the TS `Sim` takes `{ legacyCompat: boolean }`. Golden runs pass `true` and keep each logged bug; the page passes `false`. Each fix is a DECISIONS entry, a branch on the flag, and a unit test of the fixed behavior. This refines D-005 for the sim.
 **Rejected:** a patched copy of legacy as a second oracle (two oracles to keep in sync); dropping scenarios a fix touches (loses coverage).
 **Why:** review of PR #1 found that any sim fix shifts every later step, so one fix would turn a scenario's exact-match golden red for good. The flag keeps full coverage. Cost: legacy branches stay in production code, one per fix.
+
+## D-009 · 2026-12-24 · Exact lockstep, quantized golden files *(confirmed by Evan 2026-12-24)*
+**Chose:** the proof of faithfulness is the lockstep run: TS against legacy on the same machine, compared exactly after every sim step and every canvas call. The committed golden files hash numbers rounded to 9 significant digits. They serve as the alarm for harness changes and pass on any platform.
+**Rejected:** exact goldens recorded only on CI (no re-recording on a Mac); dropping committed sim goldens (loses the alarm).
+**Why:** review of PR #3 found CI red on 25 of 26 sim goldens. The chunk hashes localized it to one car's `acc` at step 5 of `ramp-on`, 1 ulp apart (`0.1362348330220434` on macOS arm64 against `0.13623483302204328` on ubuntu x64, same Node 26.15.0). The likely cause is V8's `**`; multiply, divide and `sqrt` are exactly rounded. Exact hashes can't be portable. Trade-off: a drift that crosses a rounding boundary could still flip one golden; the lockstep stays exact either way.

@@ -21,7 +21,8 @@ export interface PageOptions {
 }
 
 export type Action =
-  | { frames: number }
+  /** `ms` per frame, default 50 (the page clamps dt at 50 ms). */
+  | { frames: number; ms?: number }
   | { click: string }
   | { input: string; value: string }
   | { tap: [number, number] }
@@ -31,6 +32,17 @@ export type Action =
   | { theme: "dark" | "light" | null };
 
 type Call = (string | number | boolean | null)[];
+
+/**
+ * Golden hashes of canvas logs round numbers to 9 significant digits and keep -0, NaN and
+ * ±Infinity distinct (D-009). Lockstep diffs use the raw logs.
+ */
+const encodeLog = (log: unknown): string =>
+  JSON.stringify(log, (_k, v) => {
+    if (typeof v !== "number") return v;
+    if (Object.is(v, -0)) return "#-0";
+    return Number.isFinite(v) ? Number(v.toPrecision(9)) : `#${v}`;
+  });
 
 /** One canvas's drawing log: method calls and property sets, in order. */
 class Recorder {
@@ -214,15 +226,34 @@ export class Page {
       const scheme = t === "dark" ? "dark" : t === "light" ? "light" : "light dark";
       return new Proxy(cs, { get: (c, k) => (k === "colorScheme" ? scheme : Reflect.get(c, k)) });
     };
-    w.HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement) {
-      let r = page.recorders.get(this);
+    const recorder = (c: HTMLCanvasElement): Recorder => {
+      let r = page.recorders.get(c);
       if (!r) {
-        r = new Recorder(this);
-        page.recorders.set(this, r);
-        page.names.set(this, this.id || "back");
+        r = new Recorder(c);
+        page.recorders.set(c, r);
+        const unnamed = [...page.names.values()].filter((n) => n.startsWith("back")).length;
+        page.names.set(c, c.id || (unnamed ? `back${unnamed + 1}` : "back"));
       }
-      return r.context(page.names) as never;
+      return r;
+    };
+    w.HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement) {
+      return recorder(this).context(page.names) as never;
     } as never;
+    // Setting width or height clears a real canvas, so a port that resizes in the wrong place
+    // would wipe the trail; log the writes so the goldens see them.
+    for (const prop of ["width", "height"] as const) {
+      const desc = Object.getOwnPropertyDescriptor(w.HTMLCanvasElement.prototype, prop);
+      if (!desc?.set || !desc.get) throw new Error(`jsdom canvas has no ${prop} accessor`);
+      const { get, set } = desc;
+      Object.defineProperty(w.HTMLCanvasElement.prototype, prop, {
+        get,
+        set(this: HTMLCanvasElement, v: number) {
+          recorder(this).log.push([`=canvas.${prop}`, v]);
+          set.call(this, v);
+        },
+        configurable: true,
+      });
+    }
   }
 
   async act(a: Action): Promise<void> {
@@ -230,7 +261,7 @@ export class Page {
     const d = w.document;
     if ("frames" in a) {
       for (let i = 0; i < a.frames; i++) {
-        this.now += 50;
+        this.now += a.ms ?? 50;
         const q = this.raf;
         this.raf = [];
         for (const cb of q) cb(this.now);
@@ -289,13 +320,20 @@ export class Page {
     );
     const sizes: PageRecord["sizes"] = {};
     for (const c of d.querySelectorAll("canvas")) sizes[c.id] = [c.width, c.height, c.style.height];
+    for (const [el] of this.recorders)
+      if (!el.isConnected)
+        sizes[this.names.get(el) ?? "?"] = [el.width, el.height, el.style.height];
     const canvases: PageRecord["canvases"] = {};
     this.lastLogs = {};
-    for (const [el, r] of this.recorders) {
+    // Sorted, so the order contexts were first created in doesn't matter.
+    const order = [...this.recorders].sort(([a], [b]) =>
+      (this.names.get(a) ?? "").localeCompare(this.names.get(b) ?? ""),
+    );
+    for (const [el, r] of order) {
       const name = this.names.get(el) ?? "?";
       canvases[name] = {
         calls: r.log.length,
-        hash: createHash("sha256").update(JSON.stringify(r.log)).digest("hex"),
+        hash: createHash("sha256").update(encodeLog(r.log)).digest("hex"),
       };
       this.lastLogs[name] = r.log;
       r.log = [];
@@ -322,13 +360,24 @@ export class Page {
   }
 
   /** Static copy and links, checked once per boot. */
-  staticText(): { text: string; links: string[] } {
+  staticText(): { text: string; links: string[]; a11y: string[] } {
     const d = this.window.document;
+    // Script and style text is code, not copy; the TS page inlines a different bundle.
+    const body = d.body.cloneNode(true) as HTMLElement;
+    for (const el of body.querySelectorAll("script, style")) el.remove();
     return {
-      text: (d.body.textContent ?? "").replace(/\s+/g, " ").trim(),
+      text: (body.textContent ?? "").replace(/\s+/g, " ").trim(),
       links: [...d.querySelectorAll("a")].map(
         (a) => `${a.textContent} -> ${a.getAttribute("href")}`,
       ),
+      a11y: [
+        `lang=${d.documentElement.lang}`,
+        `title=${d.title}`,
+        ...[...d.querySelectorAll("[role], [aria-label]")].map(
+          (el) =>
+            `${el.tagName.toLowerCase()}#${el.id} role=${el.getAttribute("role")} label=${el.getAttribute("aria-label")}`,
+        ),
+      ],
     };
   }
 

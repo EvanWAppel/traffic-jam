@@ -84,9 +84,21 @@ export function projectCar(c: CarLike): (number | null)[] {
   return FIELDS.map((f) => (c[f] === undefined ? null : (c[f] as number)));
 }
 
-/** JSON that keeps -0 distinct from 0 (Object.is), since the goldens compare floats exactly. */
+/** JSON that keeps -0 distinct from 0 (Object.is), since the lockstep compares floats exactly. */
 export function encode(value: unknown): string {
   return JSON.stringify(value, (_k, v) => (typeof v === "number" && Object.is(v, -0) ? "-0" : v));
+}
+
+/**
+ * Committed goldens round every number to 9 significant digits (D-009): V8's `**` differs by an
+ * ulp between arm64 and x64, so exact hashes can't pass on both. The lockstep stays exact.
+ */
+export function quantize(value: unknown): string {
+  return JSON.stringify(value, (_k, v) => {
+    if (typeof v !== "number") return v;
+    if (Object.is(v, -0)) return "-0";
+    return Number.isFinite(v) ? Number(v.toPrecision(9)) : `#${v}`;
+  });
 }
 
 export function projectSim(sim: SimLike) {
@@ -160,7 +172,7 @@ export function play(
   let steps = 0;
   const tick = () => {
     steps++;
-    const state = encode(projectSim(sim));
+    const state = quantize(projectSim(sim));
     hash.update(state);
     chunk.update(state);
     if (steps % CHUNK === 0) {
@@ -171,7 +183,7 @@ export function play(
   };
   const snapshots: SimTrace["snapshots"] = [];
   const snap = (after: string) =>
-    snapshots.push({ step: steps, after, state: JSON.parse(encode(projectSim(sim))) });
+    snapshots.push({ step: steps, after, state: JSON.parse(quantize(projectSim(sim))) });
   snap("construct");
   advance(sim, sc.pre ?? (scenes[sc.scene]?.pre as number), tick);
   snap("pre");

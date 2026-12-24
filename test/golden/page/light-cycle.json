@@ -1,0 +1,492 @@
+{
+ "id": "light-cycle",
+ "static": {
+  "text": "How traffic jams start Phantom jamOn-rampClosed laneCrashRubberneckingRed light Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it. Trails: now at the top, 90 seconds ago at the bottommovingslowstoppedone car to follow Lengthen the green Make a car brake Pause Start over 1×3×8× mphkm/h Traffic850 cars an hour per lane Following gap1.3 seconds Speed limit31 mph 12mph average speed360cars an hour leaving, per lane12cars crawling or stopped Why it jamsCars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.What helpsA longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait. Every road has a tipping point Add cars to an open road and more get through, up to a peak. Past the peak, gaps are so short that everyone slows, and each extra car lowers the total. The curve is what these drivers could manage in perfectly steady traffic. The yellow dot is the road above, right now. In stop-and-go traffic it usually drops below the curve, because waves waste road that steady driving would use. 01k2k50100150Cars per km of laneCars an hour, per lanetipping point How true to life is this? The driversEach car follows the Intelligent Driver Model, a standard research model: speed up to the limit, keep a time gap, brake for the car in front. Nothing in the code draws a jam. The evidenceIn 2008, researchers in Japan put 22 cars on a 230-metre circle and asked them to drive steadily. A jam formed with no obstacle. A later test calmed such waves with one controlled car among about 20. The limitsThe road is a few hundred metres, every vehicle is a car, and the drivers are tuned so jams form within a minute or two. Read the patterns as real and the exact numbers as illustrative.",
+  "links": [
+   "Intelligent Driver Model -> https://arxiv.org/abs/cond-mat/0002177",
+   "22 cars on a 230-metre circle -> https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+   "one controlled car -> https://arxiv.org/abs/1705.01693"
+  ],
+  "a11y": [
+   "lang=en",
+   "title=How traffic jams start",
+   "div#tabs role=group label=Scenario",
+   "canvas#road role=img label=Animated road seen from above. Click a car to make it brake.",
+   "canvas#trail role=img label=Space-time diagram: each line is one car's position over the last 90 seconds, red where it stood still.",
+   "section# role=null label=Controls",
+   "div#rate role=group label=Playback speed",
+   "div#unit role=group label=Units",
+   "svg#curve role=img label=Cars per hour against cars per kilometre, with a live dot for the current road"
+  ]
+ },
+ "records": [
+  {
+   "label": "boot",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Lengthen the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "12",
+    "sq": "360",
+    "ss": "12"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "81e5aa561d8f284ac48ef06f21a254c38707b252add02ee8d120c5870ad61ea8",
+   "canvases": {
+    "back": {
+     "calls": 598,
+     "hash": "db857a961aedb8333fc717a216a81ae355b839ec3029d764b50fabef58eecec2"
+    },
+    "road": {
+     "calls": 742,
+     "hash": "9f5aef2479fb8e72d8d823c25f131eda559250e0799a7b0fd543d74fd4fae1c2"
+    },
+    "trail": {
+     "calls": 13052,
+     "hash": "58e1b84e4cc85f000e9ddfa230b414c7f1de2a3acc9920a29002b1f20d82150c"
+    }
+   }
+  },
+  {
+   "label": "1:click",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Lengthen the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "12",
+    "sq": "360",
+    "ss": "12"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:false",
+     "8×:true"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "81e5aa561d8f284ac48ef06f21a254c38707b252add02ee8d120c5870ad61ea8",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "2:frames",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Lengthen the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "7",
+    "sq": "600",
+    "ss": "26"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:false",
+     "8×:true"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "1445e5840c2be7d84298f91dea3ae6872d0c242fd923afe561750190708d1255",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 45981,
+     "hash": "e0c6d1b9b6982f7d251832bd444e4a9e44728e5a75837e96951104e3b4eceaa4"
+    },
+    "trail": {
+     "calls": 5162,
+     "hash": "dc4a3befcc466251a3c530f2a778543247adbe33792899ebc787e5f32c12a762"
+    }
+   }
+  },
+  {
+   "label": "3:frames",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Lengthen the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "6",
+    "sq": "600",
+    "ss": "27"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:false",
+     "8×:true"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "67edbaeee1dd38abc31c4563b614afc081243fa2c5aaecb44683258c3068ae89",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 52756,
+     "hash": "bcb4f232e311ae1c79f5302cf68deafaaddbec3242eee3c654542a0c0bdf56b2"
+    },
+    "trail": {
+     "calls": 6018,
+     "hash": "352718921d27369bf428859d8c3c99bb394cdfb879d97e9b8d2c900aa3f54b46"
+    }
+   }
+  },
+  {
+   "label": "4:click",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Shorten the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "6",
+    "sq": "600",
+    "ss": "27"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:false",
+     "8×:true"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "true"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "67edbaeee1dd38abc31c4563b614afc081243fa2c5aaecb44683258c3068ae89",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 893,
+     "hash": "080084b649eacad54d5a4310e835c43706636539c50629ca478827dbb3b2f990"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "5:frames",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Shorten the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "8",
+    "sq": "360",
+    "ss": "26"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:false",
+     "8×:true"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "true"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "d22e4355a98f04bf4187eefef51ccde02f253e01d75fa2e5b1577a39ee6a6152",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 60281,
+     "hash": "48b977e0258843a4c26e031f00c50c9ba95517c0738a54d44d0d4a015d649d57"
+    },
+    "trail": {
+     "calls": 6646,
+     "hash": "7492e236bdd881138e49a55f1d24997c8f2bf4520686060624836492161710ae"
+    }
+   }
+  }
+ ]
+}
