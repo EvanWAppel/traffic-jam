@@ -46,3 +46,8 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 **Chose:** the proof of faithfulness is the lockstep run: TS against legacy on the same machine, compared exactly after every sim step and every canvas call. The committed golden files hash numbers rounded to 9 significant digits. They serve as the alarm for harness changes and pass on any platform.
 **Rejected:** exact goldens recorded only on CI (no re-recording on a Mac); dropping committed sim goldens (loses the alarm).
 **Why:** review of PR #3 found CI red on 25 of 26 sim goldens. The chunk hashes localized it to one car's `acc` at step 5 of `ramp-on`, 1 ulp apart (`0.1362348330220434` on macOS arm64 against `0.13623483302204328` on ubuntu x64, same Node 26.15.0). The likely cause is V8's `**`; multiply, divide and `sqrt` are exactly rounded. Exact hashes can't be portable. Trade-off: a drift that crosses a rounding boundary could still flip one golden; the lockstep stays exact either way.
+
+## D-010 · 2026-12-24 · Hash routing accepts only real scene names *(drafted — awaiting Evan's confirmation)*
+**Chose:** `isScene` checks `Object.hasOwn(TEXT, k)`, so `#toString`, `#constructor` or `#__proto__` fall back to the default scene like any unknown hash.
+**Rejected:** copying legacy, whose `TEXT[h] ? h : ''` accepts inherited keys, then calls `new Sim("toString")` and throws during boot, leaving a blank page.
+**Why:** review of PR #5 found it. Only a hand-typed URL reaches it, and a crash is no behavior worth keeping (D-005). It is outside every golden scenario, so the oracle is unaffected; a unit test pins the fix.

@@ -550,7 +550,8 @@ export function boot(): void {
     sample();
     if (!playing) drawRoad();
   };
-  const isScene = (k: string | undefined): k is SceneName => !!k && k in TEXT;
+  // Own keys only: `in` also matches inherited ones like #toString, which crashed boot (D-010).
+  const isScene = (k: string | undefined): k is SceneName => !!k && Object.hasOwn(TEXT, k);
   const key = (e: Event) => (e.target as HTMLElement).dataset.k;
   $("tabs").innerHTML = Object.keys(TEXT)
     .map((k) => `<button data-k="${k}">${TEXT[k as SceneName].tab}</button>`)
