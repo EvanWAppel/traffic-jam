@@ -1,0 +1,378 @@
+{
+ "id": "boot-light",
+ "static": {
+  "text": "How traffic jams start Phantom jamOn-rampClosed laneCrashRubberneckingRed light Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it. Trails: now at the top, 90 seconds ago at the bottommovingslowstoppedone car to follow Lengthen the green Make a car brake Pause Start over 1×3×8× mphkm/h Traffic850 cars an hour per lane Following gap1.3 seconds Speed limit31 mph 13mph average speed360cars an hour leaving, per lane10cars crawling or stopped Why it jamsCars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.What helpsA longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait. Every road has a tipping point Add cars to an open road and more get through, up to a peak. Past the peak, gaps are so short that everyone slows, and each extra car lowers the total. The curve is what these drivers could manage in perfectly steady traffic. The yellow dot is the road above, right now. In stop-and-go traffic it usually drops below the curve, because waves waste road that steady driving would use. 01k2k50100150Cars per km of laneCars an hour, per lanetipping point How true to life is this? The driversEach car follows the Intelligent Driver Model, a standard research model: speed up to the limit, keep a time gap, brake for the car in front. Nothing in the code draws a jam. The evidenceIn 2008, researchers in Japan put 22 cars on a 230-metre circle and asked them to drive steadily. A jam formed with no obstacle. A later test calmed such waves with one controlled car among about 20. The limitsThe road is a few hundred metres, every vehicle is a car, and the drivers are tuned so jams form within a minute or two. Read the patterns as real and the exact numbers as illustrative. /* Car-following: Intelligent Driver Model. x is each car's front bumper in metres, v in m/s. */ const A = 1.1, B = 2, GAP = 2, CAR = 4.6; const SCENES = { phantom: { lanes: 2, loop: 1, show: 0, flow: 78, T: 1.0, v0: 25, a: .85, pre: 150 }, ramp: { lanes: 2, show: 1, flow: 1300, T: 1.2, v0: 27, at: .66, pre: 92, ramp: 800, a: 1.3 }, closure: { lanes: 2, show: 0, flow: 1200, T: 1.2, v0: 25, at: .74, pre: 92, a: 1.5 }, crash: { lanes: 3, show: 1, flow: 1600, T: 1.3, v0: 27, at: .7, pre: 92, t0: 35 }, gawk: { lanes: 2, show: 0, flow: 1750, T: 1.3, v0: 27, at: .62, pre: 92 }, light: { lanes: 2, show: 0, flow: 850, T: 1.3, v0: 14, at: .72, pre: 92 } }; const CYCLE = 36; class Sim { constructor(name, L, p = {}, rnd = Math.random) { Object.assign(this, SCENES[name], p); this.name = name; this.L = L; this.rnd = rnd; this.a = this.a || A; this.t = 0; this.id = 0; this.cars = []; this.out = []; this.fix = !!p.fix; this.X = this.at * L; this.next = Array(4).fill(0); this.cleared = 0; this.fill(); } /* steady speed at a given bumper-to-bumper gap, and the gap at a given speed */ gapAt(v) { return (GAP + v * this.T) / Math.sqrt(Math.max(.02, 1 - (v / this.v0) ** 4)); } speedAt(g) { let lo = 0, hi = this.v0; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; this.gapAt(m) < g ? lo = m : hi = m; } return lo; } add(lane, x, v) { const c = { id: ++this.id, lane, y: lane, x, v, acc: 0, len: CAR, k: .95 + this.rnd() * .1, hold: this.rnd() * 3, brake: 0 }; this.cars.push(c); return c; } fill() { const { L } = this; if (this.loop) return this.setCount(); for (let l = 0; l < this.lanes; l++) { const v = this.v0 * .85, d = Math.max(this.gapAt(v) + CAR, v * 3600 / this.flow); for (let x = L + this.rnd() * d; x > -60; x -= d) if (!(this.dead(l) && x > this.X - 30)) this.add(l, x, v); } } /* loop: flow means cars per km per lane, so the count is fixed */ setCount() { const n = Math.round(this.flow * this.L / 1000); for (let l = 0; l < this.lanes; l++) { const mine = this.cars.filter(c => c.lane === l); if (!mine.length) { const d = this.L / n, v = this.speedAt(d - CAR); for (let i = 0; i < n; i++) this.add(l, i * d + (this.rnd() - .5) * 1.5, v); } else { while (mine.length > n) { const c = mine.splice(this.rnd() * mine.length | 0, 1)[0]; this.cars.splice(this.cars.indexOf(c), 1); } for (let k = mine.length; k < n; k++) { mine.sort((a, b) => a.x - b.x); let best = 0, at = 0; mine.forEach((c, i) => { const m = mine[(i + 1) % mine.length], g = (m.x - c.x + this.L) % this.L || this.L; if (g > best) best = g, at = i; }); mine.push(this.add(l, (mine[at].x + best / 2) % this.L, mine[at].v)); } } } } dead(l) { // lane blocked at X? return this.name === 'closure' && l === 1 || this.name === 'crash' && this.crashed && l === 2; } get crashed() { return !this.fix && this.t > this.t0; } get rampEnd() { return this.X + 55; } get green() { return this.t % CYCLE < CYCLE * (this.fix ? .68 : .42); } idm(c, gap, dv, v0, T) { const s = GAP + Math.max(0, c.v * T + c.v * dv / (2 * Math.sqrt(this.a * B))); return this.a * (1 - (c.v / v0) ** 4 - (s / Math.max(gap, .3)) ** 2); } want(c) { let v = this.v0 * c.k; if (this.name === 'gawk') { const d = c.x - this.X; if (d > 0 && d < 45) v *= this.fix ? .85 : .24; } if (c.steady) v = Math.min(v, this.speedAt(1000 / this.flow - CAR) * .65); if (c.lane === 9) v = Math.min(v, 17); return v; } /* acceleration of c if it followed `lead` in `lane` */ drive(c, lead, lane) { const T = this.T * (c.steady ? 1.3 : 1); let a = this.idm(c, 1e4, 0, this.want(c), T); if (lead) { let g = lead.x - lead.len - c.x; if (this.loop && g < -CAR) g += this.L; a = Math.min(a, this.idm(c, g, c.v - lead.v, this.want(c), T)); } let wall = 0; if (this.dead(lane)) wall = this.X; if (lane === 9) wall = this.fix && c.x < this.X - 40 && !c.go ? this.X - 40 : this.rampEnd; if (wall && c.x < wall + 1) a = Math.min(a, this.idm(c, wall - c.x, c.v, this.want(c), T)); if (this.name === 'light' && !this.green && c.x < this.X && c.v ** 2 / 2 / 5 < this.X - c.x) a = Math.min(a, this.idm(c, this.X - c.x, c.v, this.want(c), T)); return Math.max(a, -8); } step(h) { this.t += h; const lanes = {}; for (const c of this.cars) (lanes[c.lane] ||= []).push(c); for (const k in lanes) lanes[k].sort((p, q) => q.x - p.x); this.by = lanes; if (this.name === 'ramp' && this.fix) { // meter: release one car at a time const r = (lanes[9] || []).find(c => !c.go && c.x < this.X - 39); if (r && r.x > this.X - 47 && this.t > (this.meter || 0)) { r.go = 1; this.meter = this.t + 12; } } if (this.loop) for (let l = 0; l < this.lanes; l++) { const m = lanes[l], n = this.fix ? Math.round(this.L / 90) : 0; if (m.filter(c => c.steady).length !== n) m.forEach((c, i) => c.steady = n && i % Math.ceil(m.length / n) === 0 ? 1 : 0); } for (const k in lanes) lanes[k].forEach((c, i) => { const lead = lanes[k][i - 1] || (this.loop && lanes[k].length > 1 ? lanes[k][lanes[k].length - 1] : null); c.acc = this.drive(c, lead, c.lane); c.acc += (this.rnd() - .5) * (c.v > 1 ? 1.2 : 0); if (c.brake > 0) { c.brake -= h; c.acc = Math.min(c.acc, c.v > 1.5 ? -5 : 0); } }); if (!this.loop) this.change(h); for (const c of this.cars) { const v = Math.max(0, c.v + c.acc * h); c.x += (c.v + v) / 2 * h; c.v = v; const y = c.lane === 9 ? this.lanes : c.lane; c.y += Math.sign(y - c.y) * Math.min(Math.abs(y - c.y), h * .55); } // never let bumpers overlap for (const k in lanes) for (let i = 1; i < lanes[k].length; i++) { const p = lanes[k][i - 1], c = lanes[k][i]; if (p.lane === c.lane && c.x > p.x - p.len - .4 && c.x < p.x) { c.x = p.x - p.len - .4; c.v = Math.min(c.v, p.v); } } if (this.loop) for (const c of this.cars) { if (c.x >= this.L) { c.x -= this.L; this.out.push(this.t); } } else { this.cars = this.cars.filter(c => c.x < this.L + 30 || (this.out.push(this.t), 0)); for (let l = 0; l < this.lanes; l++) this.feed(l, l, this.flow * (this.name === 'closure' && this.fix ? .3 : 1), h); if (this.name === 'ramp') this.feed(9, 3, this.ramp, h); } while (this.out[0] < this.t - 30) this.out.shift(); } feed(lane, i, q, h) { this.next[i] = Math.min(1.5, this.next[i] + q / 3600 * h * (.4 + 1.2 * this.rnd())); if (this.next[i] < 1) return; const x0 = -60, last = Math.min(...this.cars.filter(c => c.lane === lane).map(c => c.x - c.len), 1e4), g = last - x0; if (g < GAP + 1) return; const lead = this.cars.find(c => c.lane === lane && c.x - c.len === last); const v = Math.min(this.v0 * .9, lane === 9 ? 15 : 99, Math.max(this.speedAt(g), 0), lead ? lead.v + Math.sqrt(2 * g) : 99); if (lead && g < GAP + v * this.T * .8) return; this.add(lane, x0, v); this.next[i]--; } change(h) { for (const c of this.cars) { if ((c.hold -= h) > 0 || c.x < -20) continue; const must = c.lane === 9 || this.dead(c.lane) && c.x < this.X + 2, end = c.lane === 9 ? this.rampEnd : this.X; if (c.lane === 9 && c.x < this.X) continue; if (this.name === 'light' && this.X - c.x < 40) continue; const near = must ? Math.max(0, 1 - (end - c.x) / (c.lane === 9 ? 55 : 150)) : 0; for (const l of c.lane === 9 ? [this.lanes - 1] : [c.lane - 1, c.lane + 1]) { if (l < 0 || l >= this.lanes || this.dead(l) && (this.name === 'closure' || c.x < this.X + 12)) continue; let F = null, R = null; for (const o of this.by[l] || []) if (o.x > c.x) F = o; else { R = o; break; } if (F && F.x - F.len - c.x < 1 || R && c.x - c.len - R.x < 1) continue; const mine = this.drive(c, F, l), theirs = R ? this.drive(R, c, l) : 0; if (theirs < -(must ? 2 + 2.5 * near : 1.5) || mine < -(must ? 2 + 2.5 * near : 1.5)) continue; if (!must && mine - c.acc < .5 + .3 * Math.max(0, (R ? R.acc : 0) - theirs)) continue; c.from = c.lane; c.lane = l; c.hold = must ? 2 : 6; c.acc = mine; (this.by[l] ||= []).push(c); this.by[l].sort((p, q) => q.x - p.x); const o = this.by[c.from]; o.splice(o.indexOf(c), 1); break; } // let-in: the car just behind a waiting merger eases off if (must && c.lane !== c.from && end - c.x < 70 && (c.lane === 9 || this.dead(c.lane))) { const l = c.lane === 9 ? this.lanes - 1 : c.lane - 1; const R = (this.by[l] || []).find(o => o.x < c.x - c.len - 1.6); if (R) R.acc = Math.min(R.acc, Math.max(-2.2, this.drive(R, c, l))); } } } poke(c) { c.brake = 3.2; } stats() { const on = this.cars.filter(c => c.x > 0 && c.x < this.L && c.lane !== 9), n = on.length || 1; return { v: on.reduce((s, c) => s + c.v, 0) / n, n: on.length, slow: this.cars.filter(c => c.x > 0 && c.x < this.L && c.v < 3).length, flow: this.out.length * 3600 / Math.min(30, Math.max(5, this.t)) }; } } { const $ = id => document.getElementById(id), root = document.documentElement; const TEXT = { phantom: { tab: 'Phantom jam', on: 'Remove the steady drivers', off: 'Add a few steady drivers', watch: 'Nothing blocks this road. It is a loop, so cars leaving on the right return on the left. Watch the red bands: cars drive forward, but the jam rolls backward.', cause: 'One driver slows a little. The next reacts late and brakes harder, and the one after that harder still, until someone stops. Cars leave the front of the jam one at a time while new ones join the back, so the jam itself travels backward, at about 12 mph (20 km/h) on real roads.', cure: 'A steady driver holds one even speed and lets the gap ahead stretch and shrink. The gap soaks up the braking, so the wave has nothing to pass on. Longer following gaps for everyone do the same, if there is road to spare. A jam that has already formed takes a minute or two of road time to fade.' }, ramp: { tab: 'On-ramp', on: 'Turn off the ramp signal', off: 'Turn on a ramp signal', watch: 'The highway flows well until ramp traffic squeezes in. Watch where the red starts: at the merge, then spreading back up the highway behind it.', cause: 'The highway was nearly full before the ramp. Each merging car takes a gap someone was using, and the driver behind brakes to rebuild it. Once drivers are stop-and-go, they leave the merge slower than they reached it, so the queue keeps growing.', cure: 'A ramp signal lets cars on one at a time. Ramp drivers wait, but the highway stays closer to its peak and moves more people overall. Switched on late, it has to drain the existing queue first.' }, closure: { tab: 'Closed lane', on: 'End the detour', off: 'Detour most of the traffic', watch: 'Two lanes become one at the cones. The queue starts there and its tail grows back up the road. Past the cones, cars speed away freely.', cause: 'One lane cannot carry two lanes of traffic. Everyone who arrives beyond what the open lane can take has to wait, so the queue grows by the difference. Stopping to merge makes it worse, because each car must pull away from a crawl.', cure: 'Only sending fewer cars than the open lane can carry will shrink the queue. That is why roadworks run at night and detours are signed miles ahead. Taking turns at the cones keeps the queue shorter and calmer but does not add a lane.' }, crash: { tab: 'Crash', on: 'Block the lane again', off: 'Clear the crash', watch: 'A crash blocks one lane of three. Let the queue build, then clear it. The road is open again, yet cars keep joining the back of the jam.', cause: 'Losing one lane costs more than a third of the road, because drivers in the other lanes brake for people cutting in. The queue stores every car that could not get past.', cure: 'Clear it fast. After the lane opens, the queue releases only from its front, while its tail is still catching new arrivals. That is why you can crawl for ages and find nothing at the end: the cause left long before you came.' }, gawk: { tab: 'Rubbernecking', on: 'Take the screen away', off: 'Put up a screen', watch: 'The crash is off the road and every lane is open. Drivers slow down to look for a few seconds each, and that alone is enough.', cause: 'A lane moves fewer cars when each one passes slowly. A short stretch of slow driving limits the whole road, just like a closed lane. Steep hills, sharp bends and sun glare do this too.', cure: 'Hide the view or move the wreck out of sight, and drivers hold their speed. The bottleneck disappears at once, then the queue drains from the front.' }, light: { tab: 'Red light', on: 'Shorten the green', off: 'Lengthen the green', watch: 'Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.', cause: 'Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.', cure: 'A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.' } }; const WINDOW = 90, still = matchMedia('(prefers-reduced-motion: reduce)').matches; const road = $('road'), trail = $('trail'), R = road.getContext('2d'), D = trail.getContext('2d'), back = document.createElement('canvas'); let sim, name, W, H, TH, dpr, sx, laneH, top0, rows = [], rowT = 0, tracer = 0, playing = !still, rate = 3, unit = 'mph', dots = [], params = {}; try { unit = localStorage.getItem('jam-unit') || unit; } catch {} const spd = v => unit === 'mph' ? v * 2.237 : v * 3.6; const night = () => getComputedStyle(root).colorScheme === 'dark' || getComputedStyle(root).colorScheme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches; const mix = (a, b, t) => `rgb(${a.map((c, i) => c + (b[i] - c) * t | 0)})`; const heat = (v, free) => { const r = Math.min(1, v / Math.min(sim.v0, 9)); return r < .3 ? mix([255, 52, 32], [255, 140, 60], r / .3) : mix([255, 140, 60], free, Math.min(1, (r - .3) / .35)); }; const LANE = [242, 245, 244], TRAIL = [128, 141, 146]; /* geometry */ const smooth = t => (t = Math.max(0, Math.min(1, t)), t * t * (3 - 2 * t)); const rampDrop = x => (1 - smooth((x - sim.X + 95) / 85)) * laneH * 2.1; const yOf = (lane, x) => top0 + (lane + .5) * laneH + (sim.name === 'ramp' && lane > sim.lanes - .5 ? rampDrop(x) : 0); function size() { W = innerWidth && road.clientWidth; dpr = Math.min(2, devicePixelRatio || 1); laneH = W < 520 ? 21 : 27; H = W < 520 ? 168 : 200; TH = W < 520 ? 230 : Math.max(220, Math.min(300, innerHeight * .3)) | 0; for (const [c, h] of [[road, H], [trail, TH], [back, H]]) { c.width = W * dpr; c.height = h * dpr; c.style.height = h + 'px'; } } const roadLen = () => Math.round(Math.max(200, Math.min(400, W / 3.6))); const box = (g, x, y, w, h, r, f) => { g.fillStyle = f; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); }; /* the still scenery, drawn once */ function scenery() { const g = back.getContext('2d'), n = night(); sx = W / sim.L; top0 = (H - sim.lanes * laneH) / 2 - (sim.name === 'ramp' ? 12 : 0); g.setTransform(dpr, 0, 0, dpr, 0, 0); const grass = n ? '#2b3a2c' : '#8fa765', shade = n ? '#1d281f' : '#6f8a4e', tar = n ? '#303437' : '#4a4f52', line = n ? '#aeb4b6' : '#f3f4f2'; g.fillStyle = grass; g.fillRect(0, 0, W, H); g.fillStyle = shade; g.globalAlpha = .35; for (let i = 0; i < W / 90; i++) { g.beginPath(); g.ellipse(i * 97 + 20, i % 2 ? 8 : H - 6, 60, 14, 0, 0, 7); g.fill(); } g.globalAlpha = 1; const X = sim.X * sx, bot = top0 + sim.lanes * laneH, busy = sim.name; let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < W / 26; i++) { const up = rnd() < .5, x = rnd() * W, r = 6 + rnd() * 8, y = up ? 4 + rnd() * (top0 - 30) : bot + 24 + rnd() * (H - bot - 22); if ((busy === 'light' || busy === 'gawk') && Math.abs(x - X) < 90 || busy === 'ramp' && !up && x < X + 80 * sx || up && x < 150) continue; g.fillStyle = shade; g.beginPath(); g.arc(x + 4, y + 5, r, 0, 7); g.fill(); g.fillStyle = n ? '#3c5540' : '#587d3f'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = n ? '#4d6a50' : '#7a9f55'; g.beginPath(); g.arc(x - r * .28, y - r * .3, r * .55, 0, 7); g.fill(); } if (busy === 'light') { g.fillStyle = tar; g.fillRect(X + 14, 0, 58, H); g.strokeStyle = '#e3b000'; g.lineWidth = 2; g.beginPath(); g.moveTo(X + 43, 0); g.lineTo(X + 43, top0 - 8); g.moveTo(X + 43, bot + 8); g.lineTo(X + 43, H); g.stroke(); } if (busy === 'ramp') { g.lineWidth = laneH + 10; g.strokeStyle = tar; g.beginPath(); for (let x = -5; x <= sim.rampEnd; x += 2) g.lineTo(x * sx, yOf(sim.lanes, x)); g.stroke(); g.beginPath(); g.moveTo(sim.rampEnd * sx - 1, bot); g.lineTo((sim.rampEnd + 18) * sx, bot); g.lineTo(sim.rampEnd * sx - 1, bot + laneH + 5); g.fillStyle = tar; g.fill(); } g.fillStyle = tar; g.fillRect(0, top0 - 9, W, sim.lanes * laneH + 18); g.fillStyle = line; g.fillRect(0, top0 - 2, W, 2); if (busy === 'ramp') { g.fillRect(0, bot, (sim.X - 6) * sx, 2); g.fillRect((sim.rampEnd + 14) * sx, bot, W, 2); for (let x = sim.X - 4; x < sim.rampEnd + 12; x += 6) g.fillRect(x * sx, bot, 3 * sx, 2); } else g.fillRect(0, bot, W, 2); for (let l = 1; l < sim.lanes; l++) for (let x = 0; x < sim.L; x += 12) if (busy !== 'light' || Math.abs(x * sx - X - 40) > 50) g.fillRect(x * sx, top0 + l * laneH - 1, 4 * sx, 2); if (busy === 'light') { g.fillStyle = tar; g.fillRect(X + 14, top0 - 10, 58, sim.lanes * laneH + 20); g.fillStyle = line; g.fillRect(X + 2, top0, 4, sim.lanes * laneH); } if (busy === 'gawk') { g.globalAlpha = .16; g.fillStyle = '#fff'; g.fillRect(X, top0, 45 * sx, sim.lanes * laneH); g.globalAlpha = 1; } } function body(g, x, y, len, wid, col, ang, c) { // car pointing right, x = front bumper g.save(); g.translate(x, y); g.rotate(ang); box(g, -len + 2, -wid / 2 + 2.5, len, wid, wid * .3, '#0005'); box(g, -len, -wid / 2, len, wid, wid * .32, col); box(g, -len * .72, -wid * .38, len * .42, wid * .76, wid * .2, '#1b2124'); box(g, -len * .64, -wid * .36, len * .24, wid * .72, 1, col); if (c && (c.acc < -1.1 || c.v < .5)) { g.fillStyle = '#ff1500'; g.fillRect(-len - 1.5, -wid / 2, 3, wid * .32); g.fillRect(-len - 1.5, wid / 2 - wid * .32, 3, wid * .32); } g.restore(); } function tag(g, s, x, y, bg = '#16181a', fg = '#fff') { g.font = '700 13px Overpass,Arial,sans-serif'; const w = g.measureText(s).width + 14; x = Math.max(6, Math.min(W - w - 6, x - w / 2)); box(g, x, y, w, 21, 4, bg); g.fillStyle = fg; g.fillText(s, x + 7, y + 15.5); } function drawRoad() { const g = R, n = sim.name, X = sim.X * sx, bot = top0 + sim.lanes * laneH; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(back, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0); const len = CAR * sx, wid = Math.min(laneH * .56, Math.max(6, len * .54)), blink = still ? 1 : performance.now() / 350 % 2 | 0; if (n === 'closure') { for (let i = 0; i < 8; i++) { const x = X + 2 + i * 4, y = bot - 3 - i * (laneH - 5) / 7; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 3.6, 0, 7); g.fill(); g.fillStyle = '#ff6a13'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); } for (let x = X + 40; x < W; x += 9 * sx) { g.fillStyle = '#ff6a13'; g.beginPath(); g.arc(x, bot - laneH + 2, 3, 0, 7); g.fill(); } box(g, X + 54, bot - laneH + 8, 46, laneH - 12, 3, '#ffb300'); box(g, X + 88, bot - laneH + 9, 10, laneH - 14, 2, '#2b2f31'); tag(g, 'Lane closed', X + 30, bot + 16); } if (n === 'crash' && sim.crashed) { const y = yOf(2, 0); body(g, X + len + 6, y + 2, len, wid, '#3f7fc4', .5); body(g, X + len * 2 + 6, y - 1, len, wid, '#b9bec0', -.7); body(g, X + len * 3.4 + 6, y, len * 1.1, wid * 1.05, '#fff', 0); box(g, X + len * 2.7 + 6, y - 4, 4, 4, 1, blink ? '#ff2a12' : '#1d6bff'); box(g, X + len * 2.7 + 6, y + 1, 4, 4, 1, blink ? '#1d6bff' : '#ff2a12'); tag(g, 'Crash', X + 24, bot + 16); } if (n === 'gawk') { const y = Math.max(22, top0 - 32), m = X + 22 * sx; body(g, m, y, len * 1.1, wid * 1.1, '#3f7fc4', .6); body(g, m + len * 1.2, y + 2, len * 1.1, wid * 1.1, '#e7e9e8', -.4); box(g, m + len * 1.8, y - wid * .7, len * 1.9, wid * 1.3, 2, '#d3261a'); box(g, m + len * 2.2, y - 3, 6, 6, 1, blink ? '#fff' : '#1d6bff'); if (sim.fix) { box(g, X - 6, top0 - 17, 46 * sx, 6, 1, '#f3f4f2'); } tag(g, sim.fix ? 'View blocked' : 'Drivers slow to look', X + 22 * sx, bot + 16); } if (n === 'light') { const y = top0 - 34; box(g, X - 26, y, 44, 20, 5, '#16181a'); ['#ff2a12', '#3a3a24', '#22c55e'].forEach((c, i) => { g.fillStyle = i === 1 ? c : (i === 0) !== sim.green ? c : '#33383a'; g.beginPath(); g.arc(X - 17 + i * 13, y + 10, 4.8, 0, 7); g.fill(); }); } if (n === 'ramp') { if (sim.fix) { const x = sim.X - 40, y = yOf(2, x), go = sim.cars.some(c => c.go && c.lane === 9 && c.x < x + 12); g.save(); g.translate(x * sx + 3, y); g.rotate(-.12); g.fillStyle = '#fff'; g.fillRect(0, -laneH / 2, 3, laneH); g.restore(); box(g, x * sx - 6, y + laneH / 2 + 4, 30, 16, 4, '#16181a'); [['#ff2a12', !go], ['#22c55e', go]].forEach(([c, o], i) => { g.fillStyle = o ? c : '#33383a'; g.beginPath(); g.arc(x * sx + 3 + i * 12, y + laneH / 2 + 12, 4.4, 0, 7); g.fill(); }); } tag(g, 'Cars join here', (sim.X + 26) * sx, bot + laneH + 14); } const lit = night(); for (const c of sim.cars) { const x = c.x * sx, y = yOf(c.y, c.x), ang = c.lane === 9 ? Math.atan2(yOf(sim.lanes, c.x) - yOf(sim.lanes, c.x - 4), 4 * sx) : (c.lane - c.y) * .12; if (lit) { g.fillStyle = '#fff3b81c'; g.beginPath(); g.moveTo(x, y - wid * .3); g.lineTo(x + len * 1.8, y - wid); g.lineTo(x + len * 1.8, y + wid); g.lineTo(x, y + wid * .3); g.fill(); } if (c.id === tracer) box(g, x - len - 4, y - wid / 2 - 4, len + 8, wid + 8, 5, '#16181a'); body(g, x, y, len, wid, c.id === tracer ? '#ffd400' : heat(c.v, LANE), ang, c); if (c.steady) { g.strokeStyle = '#4cc3ff'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(x - len - 3, y - wid / 2 - 3, len + 6, wid + 6, 5); g.stroke(); } if (c.brake > 0) tag(g, 'Braking', x - len / 2, y - wid / 2 - 26, '#c9200c'); } if (n === 'phantom' && sim.fix) tag(g, 'Blue outline: steady drivers', W / 2, bot + 16, '#0b5f94'); g.font = '700 13px Overpass,Arial,sans-serif'; tag(g, 'Traffic moves right', 80, 10); g.fillStyle = '#fff'; } /* trails: one pixel row per slice of time */ function record() { const a = []; for (const c of sim.cars) if (c.x > -5 && c.x < sim.L + 25 && (c.id === tracer || Math.abs(c.y - sim.show) < .5)) a.push(c.x, c.v, c.id === tracer ? 1 : 0); const n = sim.name, m = n === 'light' ? (sim.green ? 0 : '#ff3b25') : n === 'closure' || n === 'crash' && sim.crashed ? '#fff' : 0; rows.unshift([a, m]); if (rows.length > TH * dpr) rows.pop(); } function drawRow(r, y) { const g = D, k = sx * dpr, dt = WINDOW / (TH * dpr), w = trail.width; g.fillStyle = '#25282a'; g.fillRect(0, y, w, 1); const [a, m] = r; let T = -1; for (let i = 0; i < a.length; i += 3) { if (a[i + 2]) { T = i; continue; } const l = Math.max(2.6, a[i + 1] * dt) * k; g.fillStyle = heat(a[i + 1], TRAIL); g.fillRect(a[i] * k - l, y, l, 1); } if (T >= 0) { const l = Math.max(CAR, a[T + 1] * dt * 1.1) * k; g.fillStyle = '#ffd400'; g.fillRect(a[T] * k - l, y, l, 1); } if (m) { g.fillStyle = m; g.fillRect(sim.X * k + 2 * dpr, y, 2 * dpr, 1); } } function redraw() { D.fillStyle = '#25282a'; D.fillRect(0, 0, trail.width, trail.height); rows.forEach((r, i) => drawRow(r, i)); } function follow() { const c = sim.cars.find(c => c.id === tracer); if (c && c.x < sim.L) return; const next = sim.cars.filter(c => c.lane === sim.show && c.x < sim.L * .12).sort((a, b) => b.x - a.x)[0]; tracer = next ? next.id : 0; } function advance(s, paint) { const dt = WINDOW / (TH * dpr); let made = 0; while (s > 0) { const h = Math.min(.07, s); sim.step(h); s -= h; rowT += h; follow(); while (rowT >= dt) { rowT -= dt; record(); made++; } } if (paint && made) { D.drawImage(trail, 0, made); for (let i = 0; i < made && i < rows.length; i++) drawRow(rows[i], i); } } /* numbers and the flow curve */ function sample() { const q = sim.stats(), end = sim.loop || !sim.X ? sim.L : sim.X, near = sim.cars.filter(c => c.lane < 9 && c.x > 0 && c.x < end); const k = near.length / end * 1000 / sim.lanes, v = near.reduce((s, c) => s + c.v, 0) / (near.length || 1); dots.push([k, k * v * 3.6]); if (dots.length > 40) dots.shift(); $('sv').textContent = Math.round(spd(q.v)); $('ss').textContent = q.slow; $('sq').textContent = (Math.round(q.flow / sim.lanes / 20) * 20).toLocaleString('en-US'); plot(); } function plot() { const s = $('curve'), w = s.clientWidth, h = s.clientHeight, l = 48, b = 44, K = 150, Q = 2600, x = k => l + k / K * (w - l - 10), y = q => h - b - q / Q * (h - b - 14); if (!w) return; let p = '', best = [0, 0]; for (let k = 1; k <= K; k += 1.5) { const v = sim.speedAt(1000 / k - CAR), q = Math.max(0, k * v * 3.6); if (q > best[1]) best = [k, q]; p += `${p ? 'L' : 'M'}${x(k).toFixed(1)} ${y(Math.min(q, Q)).toFixed(1)}`; } const d = dots[dots.length - 1] || [0, 0], c = ([k, q]) => `cx=\"${x(Math.min(k, K))}\" cy=\"${y(Math.min(q, Q))}\"`; s.innerHTML = [0, 1000, 2000].map(q => `<path d=\"M${l} ${y(q)}H${w - 10}\" stroke=\"#565c60\"/><text x=\"${l - 8}\" y=\"${y(q) + 5}\" text-anchor=\"end\">${q ? q / 1000 + 'k' : 0}</text>`).join('') + [50, 100, 150].map(k => `<text x=\"${x(k)}\" y=\"${h - b + 20}\" text-anchor=\"${k === K ? 'end' : 'middle'}\">${k}</text>`).join('') + `<text x=\"${l}\" y=\"${h - 4}\">Cars per km of lane</text><text x=\"${l + 4}\" y=\"${y(Q) + 4}\">Cars an hour, per lane</text>` + `<path d=\"${p}\" fill=\"none\" stroke=\"#f1f1ee\" stroke-width=\"3\"/><path d=\"M${x(best[0])} ${y(best[1])}V${y(0)}\" stroke=\"#f1f1ee\" stroke-dasharray=\"3 5\"/><text x=\"${x(best[0]) + 8}\" y=\"${y(0) - 10}\">tipping point</text>` + dots.map((q, i) => `<circle ${c(q)} r=\"4\" fill=\"#ffd400\" opacity=\"${(i / dots.length * .4).toFixed(2)}\"/>`).join('') + `<circle ${c(d)} r=\"9\" fill=\"#ffd400\" stroke=\"#25282a\" stroke-width=\"3\"/>`; } /* controls */ function labels() { const t = TEXT[name], base = SCENES[name]; $('watch').textContent = t.watch; $('cause').textContent = t.cause; $('cure').textContent = t.cure; $('fix').textContent = sim.fix ? t.on : t.off; $('fix').setAttribute('aria-pressed', sim.fix); $('play').textContent = playing ? 'Pause' : 'Play'; $('flow').value = sim.flow / base.flow; $('T').value = sim.T; $('v0').value = sim.v0; $('oflow').textContent = sim.loop ? `${Math.round(sim.flow * sim.L / 1000)} cars in each lane` : `${Math.round(sim.flow / 10) * 10} cars an hour per lane`; $('oT').textContent = `${(+sim.T).toFixed(1)} seconds`; $('ov0').textContent = `${Math.round(spd(sim.v0))} ${unit}`; $('lv').textContent = `${unit} average speed`; for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-pressed', b.dataset.k === name); for (const b of document.querySelectorAll('#rate button')) b.setAttribute('aria-pressed', +b.dataset.k === rate); for (const b of document.querySelectorAll('#unit button')) b.setAttribute('aria-pressed', b.dataset.k === unit); } function start(n, p = {}, pre) { name = n; params = p; sim = new Sim(n, roadLen(), p); rows = []; rowT = 0; tracer = 0; dots = []; scenery(); advance(still ? WINDOW : pre ?? sim.pre); redraw(); labels(); sample(); drawRoad(); } const tune = (k, v) => { sim[k] = params[k] = v; if (k === 'flow' && sim.loop) sim.setCount(); labels(); sample(); if (!playing) drawRoad(); }; $('tabs').innerHTML = Object.keys(TEXT).map(k => `<button data-k=\"${k}\">${TEXT[k].tab}</button>`).join(''); $('rate').innerHTML = [1, 3, 8].map(k => `<button data-k=\"${k}\">${k}×</button>`).join(''); $('unit').innerHTML = ['mph', 'km/h'].map(k => `<button data-k=\"${k}\">${k}</button>`).join(''); $('tabs').onclick = e => { const k = e.target.dataset.k; if (!k) return; start(k); try { history.replaceState(null, '', '#' + k); } catch {} }; $('rate').onclick = e => { if (e.target.dataset.k) { rate = +e.target.dataset.k; labels(); } }; $('unit').onclick = e => { if (e.target.dataset.k) { unit = e.target.dataset.k; try { localStorage.setItem('jam-unit', unit); } catch {} labels(); sample(); } }; $('fix').onclick = () => { sim.fix = params.fix = !sim.fix; if (!playing) sim.step(.01); labels(); drawRoad(); }; $('play').onclick = () => { playing = !playing; labels(); }; $('again').onclick = () => start(name, params, still ? undefined : 2); $('flow').oninput = e => tune('flow', SCENES[name].flow * e.target.value); $('T').oninput = e => tune('T', +e.target.value); $('v0').oninput = e => tune('v0', +e.target.value); $('poke').onclick = () => { const c = sim.cars.filter(c => c.lane === sim.show && c.x > sim.L * .3 && c.x < sim.L * .95).sort((a, b) => b.v - a.v)[0]; if (c) sim.poke(c); drawRoad(); }; road.onclick = e => { const r = road.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; let best = 34, hit; for (const c of sim.cars) { const d = Math.hypot((c.x - CAR / 2) * sx - px, yOf(c.y, c.x) - py); if (d < best) best = d, hit = c; } if (hit) { sim.poke(hit); drawRoad(); } }; const wanted = () => { const h = location.hash.slice(1); return TEXT[h] ? h : ''; }; addEventListener('hashchange', () => { const h = wanted(); if (h && h !== name) start(h); }); let last = 0, tick = 0; function frame(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (playing) { advance(dt * rate, true); drawRoad(); if ((tick += dt) > .3) { tick = 0; sample(); } } requestAnimationFrame(frame); } let was = 0; const ro = new ResizeObserver(() => { if (!sim || road.clientWidth === was) return; was = road.clientWidth; const h = TH; size(); if (Math.abs(roadLen() / sim.L - 1) > .12) start(name, params); else { if (TH !== h) rows.length = Math.min(rows.length, TH * dpr); scenery(); redraw(); drawRoad(); plot(); } }); const theme = new MutationObserver(() => { scenery(); drawRoad(); }); function boot(d) { size(); was = road.clientWidth; d = d || {}; rate = d.rate || rate; start(wanted() || (TEXT[d.name] ? d.name : 'phantom'), d.params || {}); ro.observe(road); theme.observe(root, { attributes: true, attributeFilter: ['data-theme'] }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { scenery(); drawRoad(); }); requestAnimationFrame(frame); } const hot = window.claude?.hot; hot?.snapshot?.(() => ({ name, params, rate })); hot?.ready ? hot.ready(boot) : boot(hot?.data); }",
+  "links": [
+   "Intelligent Driver Model -> https://arxiv.org/abs/cond-mat/0002177",
+   "22 cars on a 230-metre circle -> https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+   "one controlled car -> https://arxiv.org/abs/1705.01693"
+  ]
+ },
+ "records": [
+  {
+   "label": "boot",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Lengthen the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "13",
+    "sq": "360",
+    "ss": "10"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "33457676f2a4845899fcb0427ad9f183078db7b9620987e395b8dd17c1de5814",
+   "canvases": {
+    "road": {
+     "calls": 674,
+     "hash": "3f4272c4f7a8456f0c210bca496518b0fcc50cf8bd313373f82f3c0bde196469"
+    },
+    "trail": {
+     "calls": 11980,
+     "hash": "bee0d5196847c8f0188b53bba955a976caa877f7308df6c36c7b29f8598d923e"
+    },
+    "back": {
+     "calls": 596,
+     "hash": "b66b6fa319b78371c86013d9e474233d7c0aeaec8e7a9bb32d02198c62d6d98b"
+    }
+   }
+  },
+  {
+   "label": "1:frames",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Lengthen the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "12",
+    "sq": "360",
+    "ss": "10"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "08dee32facedd8f9a88c358a1da8c1469485030a8328189f89c012933f19c073",
+   "canvases": {
+    "road": {
+     "calls": 13553,
+     "hash": "9a7117d629b4c0d93dacb2848bc301234db7706e3abf2ca597d104468eaa525a"
+    },
+    "trail": {
+     "calls": 600,
+     "hash": "57e20a843141390a19d762f053cb26b6e36e04bda415535a07333627441aab0e"
+    },
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "2:frames",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Lengthen the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "9",
+    "sq": "480",
+    "ss": "14"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "a9d20af233308af3fc3d1422108be546a3f87babf3db5d9b1aa68d9afabac0e0",
+   "canvases": {
+    "road": {
+     "calls": 13235,
+     "hash": "0972b36ec454eb222e34a60ce61c22dd79421a7af6fb4946c3d5ef96b670cf31"
+    },
+    "trail": {
+     "calls": 578,
+     "hash": "96fdfb66e74c24e46cd626832998713afe43e51f8b58afb1ab96f263bffa6990"
+    },
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "3:click",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Shorten the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "9",
+    "sq": "480",
+    "ss": "14"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "true"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "a9d20af233308af3fc3d1422108be546a3f87babf3db5d9b1aa68d9afabac0e0",
+   "canvases": {
+    "road": {
+     "calls": 660,
+     "hash": "5269baea2737bb25d9af046ead0bed66ed03c080f1e79bab0bd3e84ef3fb5c41"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "4:frames",
+   "text": {
+    "watch": "Each red builds a queue. When the light turns green, the start ripples backward car by car. If the queue does not clear in one green, the next red adds to it.",
+    "cause": "Cars at a light do not leave together. Each waits for the one in front, so the first seconds of every green are lost. When more cars arrive per cycle than one green can release, some wait through two reds, then three.",
+    "cure": "A longer green spends a smaller share of the time on starting up and releases more cars than arrive. The cross street pays for it with a longer wait.",
+    "fix": "Shorten the green",
+    "play": "Pause",
+    "oflow": "850 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "31 mph",
+    "lv": "mph average speed",
+    "sv": "8",
+    "sq": "600",
+    "ss": "16"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:true"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "true"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "14"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ]
+   },
+   "hash": "#light",
+   "unit": null,
+   "curve": "3317d65f16a164e8316542a2f68b014c7ad202f8bbebb5e52accbb1d6d73d7a4",
+   "canvases": {
+    "road": {
+     "calls": 13193,
+     "hash": "c41e03c9e8aeaec2364fca6d81d84cbd2661ab256aa77fef60bf9c49b3769422"
+    },
+    "trail": {
+     "calls": 560,
+     "hash": "f1cdd1036c6fc6a4833a3f03587d86549869bbe5e52f16209d0dd83374a55fe4"
+    },
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  }
+ ]
+}
