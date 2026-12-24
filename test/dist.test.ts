@@ -71,7 +71,7 @@ describe("launch polish", () => {
     const css = text(/\.css$/)
       .map(([, t]) => t)
       .join("");
-    expect(css).toMatch(/font-family:\s*Overpass/);
+    expect(css).toMatch(/font-family:\s*['"]?Overpass/);
   });
 
   it("carries a description, social meta and a favicon (T-P02)", () => {
@@ -96,12 +96,21 @@ describe("launch polish", () => {
     const headers = readFileSync(join(out, "_headers"), "utf8");
     const csp = headers.match(/Content-Security-Policy: (.*)/)?.[1] ?? "";
     expect(csp).not.toMatch(/unsafe-/);
-    expect(csp).toContain("default-src 'self'");
-    expect(csp).toContain("script-src 'self' https://static.cloudflareinsights.com");
-    expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com");
-    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).toContain("default-src 'none'");
+    expect(csp).toContain("script-src 'self' https://static.cloudflareinsights.com;");
+    // The zone-injected beacon reports to same-origin /cdn-cgi/rum.
+    expect(csp).toContain("connect-src 'self';");
+    for (const d of [
+      "style-src 'self'",
+      "font-src 'self'",
+      "img-src 'self'",
+      "frame-ancestors 'none'",
+    ])
+      expect(csp).toContain(d);
+    expect(headers).not.toMatch(/^\s+Cache-Control:.*no-transform/m);
     for (const h of [
-      "Strict-Transport-Security: max-age=31536000",
+      "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+      "Cross-Origin-Opener-Policy: same-origin",
       "X-Content-Type-Options: nosniff",
       "Referrer-Policy: strict-origin-when-cross-origin",
     ])
