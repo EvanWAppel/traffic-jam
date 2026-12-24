@@ -1,0 +1,46 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1e20);--ink:light-dark(#16181a,#f1f1ee);--soft:light-dark(#54595d,#b3b8ba);--rule:light-dark(#d5d8d9,#3d4245);--sign:light-dark(#ffcb05,#e3b000);--red:light-dark(#c9200c,#ff6a55);--road:#25282a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Overpass,"Highway Gothic",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,2.4vw,32px) max(16px,calc((100vw - 1240px)/2),4vw)}
+.sign{background:var(--sign);color:#16181a}
+h1{font-weight:900;font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;letter-spacing:-.015em}
+h2{font-weight:900;font-size:clamp(24px,2.8vw,34px);line-height:1.12;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-weight:700;font-size:20px;line-height:1.2;margin:0 0 6px}
+p{margin:0;max-width:68ch}
+button{font:700 16px/1.1 Overpass,Arial,sans-serif;min-height:44px;padding:4px 16px 0;border-radius:6px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #2a7de1;outline-offset:2px}
+#tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+#tabs button{padding-inline:6px}
+#tabs [aria-pressed=true]{background:#16181a;color:#ffcb05;border-color:#16181a}
+#tabs button:hover:not([aria-pressed=true]){background:#0001}
+#watch{min-height:3em}
+canvas{display:block;width:100%}
+#road{cursor:pointer;touch-action:manipulation}
+#key{background:var(--road);color:#e8eaea;font-size:15px;line-height:1.35;padding-block:10px 8px;display:flex;flex-wrap:wrap;gap:4px 22px}
+#key span{white-space:nowrap}#key i{display:inline-block;width:22px;height:5px;border-radius:2px;margin-right:7px;vertical-align:2px}
+#acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#fix{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#fix[aria-pressed=true]{background:var(--sign);color:#16181a;border-color:#16181a}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-2px;padding-inline:12px}.seg button:first-child{border-radius:6px 0 0 6px;margin:0}.seg button:last-child{border-radius:0 6px 6px 0}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#panel{display:grid;grid-template-columns:3fr 2fr;gap:20px 56px;margin-top:22px;align-items:end}
+#sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 28px}
+label{display:block;font-weight:700;font-size:16px}
+label output{display:block;font-weight:400;color:var(--soft);font-size:15px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0}
+dt{font-size:15px;line-height:1.25;color:var(--soft)}dd{margin:0;font-weight:900;font-size:clamp(28px,3vw,40px);line-height:1.1;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px}
+#why{border-top:1px solid var(--rule)}
+.asphalt{background:var(--road);color:#f1f1ee}
+.asphalt .two{grid-template-columns:2fr 3fr;align-items:center}
+.asphalt p+p{margin-top:12px}
+svg{display:block;width:100%;height:340px;overflow:visible}svg text{font:600 14px Overpass,Arial,sans-serif;fill:#e8eaea}
+ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 40px}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:900px){#panel,.two,.asphalt .two{grid-template-columns:1fr}ul{grid-template-columns:1fr}#tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){#sliders{grid-template-columns:1fr;gap:4px}#tabs{gap:6px}#tabs button{font-size:14px;padding-inline:2px}svg{height:280px}#watch{min-height:6em}#acts #fix{flex:1 1 100%}}
+
+/* Map key swatches, moved out of inline style= for the strict CSP (D-006). */
+#key .sw-moving{background:#98a4a8}#key .sw-slow{background:#ff8c3c}#key .sw-stopped{background:#ff3b25}#key .sw-follow{background:#ffd400}
