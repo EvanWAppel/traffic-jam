@@ -109,6 +109,8 @@ export interface SimTrace {
   id: string;
   steps: number;
   hash: string;
+  /** Hash of each CHUNK-step run of states, so a mismatch points at where it starts. */
+  chunks: string[];
   snapshots: { step: number; after: string; state: ReturnType<typeof projectSim> }[];
 }
 
@@ -131,6 +133,8 @@ function pokeButton(sim: SimLike): void {
   if (c) sim.poke(c);
 }
 
+export const CHUNK = 25;
+
 export function opLabel(op: Op): string {
   if ("run" in op) return `run ${op.run}s`;
   if ("fix" in op) return `fix ${op.fix}`;
@@ -151,10 +155,18 @@ export function play(
 ): SimTrace {
   const sim = new Sim(sc.scene, sc.L, { ...(sc.params ?? {}) }, rnd);
   const hash = createHash("sha256");
+  const chunks: string[] = [];
+  let chunk = createHash("sha256");
   let steps = 0;
   const tick = () => {
     steps++;
-    hash.update(encode(projectSim(sim)));
+    const state = encode(projectSim(sim));
+    hash.update(state);
+    chunk.update(state);
+    if (steps % CHUNK === 0) {
+      chunks.push(chunk.digest("hex").slice(0, 12));
+      chunk = createHash("sha256");
+    }
     onStep?.(sim, steps);
   };
   const snapshots: SimTrace["snapshots"] = [];
@@ -174,5 +186,6 @@ export function play(
     } else pokeButton(sim);
     snap(opLabel(op));
   }
-  return { id: sc.id, steps, hash: hash.digest("hex"), snapshots };
+  chunks.push(chunk.digest("hex").slice(0, 12));
+  return { id: sc.id, steps, hash: hash.digest("hex"), chunks, snapshots };
 }
