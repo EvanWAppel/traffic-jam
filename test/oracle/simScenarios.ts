@@ -79,5 +79,22 @@ export const simScenarios: SimScenario[] = [
     params: { fix: true },
     ops: [{ run: 60 }],
   },
+  {
+    // Start over and resize restarts build a Sim from tuned params, not just {fix}.
+    id: "ramp-params",
+    scene: "ramp",
+    L: WIDE,
+    seed: 702,
+    params: { flow: 1950, T: 2, v0: 20, fix: true },
+    ops: [{ run: 40 }],
+  },
+  {
+    id: "phantom-params",
+    scene: "phantom",
+    L: WIDE,
+    seed: 703,
+    params: { flow: 100, T: 1.6 },
+    ops: [{ run: 40 }],
+  },
   { id: "phantom-restart", scene: "phantom", L: WIDE, seed: 701, pre: 2, ops: [{ run: 30 }] },
 ];

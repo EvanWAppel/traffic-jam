@@ -12,5 +12,7 @@ export default defineConfig({
   test: {
     include: ["test/**/*.test.ts"],
     environment: "jsdom",
+    // Lockstep goldens run legacy and TS side by side; under a full parallel run they need room.
+    testTimeout: 60_000,
   },
 });
