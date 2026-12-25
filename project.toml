@@ -11,10 +11,10 @@ on_site = false
 verified = true
 
 [deploy]
-host = "none"
-services = []
-domain = ""
-origin_urls_closed = "n/a"
+host = "cloudflare"            # Workers static assets via Workers Builds (D-003), as reactor-sim
+services = ["traffic-jam"]     # Worker name; custom domain attached in the dashboard (D-012)
+domain = "traffic-jam.evanappel.me"
+origin_urls_closed = "unknown" # workers_dev/preview_urls off in config; curl-verify after launch (T-L04)
 
 [auth]
 scheme = "none"

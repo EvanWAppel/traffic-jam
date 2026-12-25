@@ -123,11 +123,10 @@ Changes from the artifact, all chosen in the interview:
   button labels and pressed states, slider outputs, stats), the SVG curve markup, and the canvas
   call traces for scenery, road and trail. The TS page must reproduce them.
 - **Hosting:** a Cloudflare Worker that serves `dist/` as static assets, with no Worker script,
-  connected to GitHub through Workers Builds. `main` deploys to production; PRs get preview URLs
-  (`previews: {}`, as in fill-lake-mead D-009). `wrangler.jsonc` routes
-  `traffic-jam.evanappel.me` as a custom domain. No API token is stored anywhere. `public/_headers`
-  sets a strict CSP (`default-src 'none'`, self plus the analytics beacon), HSTS, nosniff, a
-  referrer policy, COOP and `frame-ancestors 'none'`.
+  connected to GitHub through Workers Builds. `main` deploys to production. `workers.dev` and
+  preview URLs are off, and Evan attaches `traffic-jam.evanappel.me` in the dashboard (D-012). No
+  API token is stored anywhere. `public/_headers` sets a strict CSP (`default-src 'none'`, self
+  plus the analytics beacon), HSTS, nosniff, a referrer policy, COOP and `frame-ancestors 'none'`.
 - **CSP guard.** A build-output test scans `dist/` for inline `<script>` or `<style>`, `style=`
   and `on*=` attributes, and `data:` URLs. Vite's `assetsInlineLimit` is `0`, so fonts and icons
   stay files that `'self'` allows.
@@ -150,6 +149,6 @@ are the check.
 - [ ] Unit tests, Biome and `tsc` green; prek hooks installed; CI required on `main`.
 - [ ] `https://traffic-jam.evanappel.me` serves the build over HTTPS (curl-verified: 200,
       title, security headers, font and assets served from self).
-- [ ] Evan has looked at a PR preview URL on a phone and a desktop.
+- [ ] Evan has looked at the live page on a phone and a desktop.
 - [ ] `*.workers.dev` origin status recorded in `project.toml`.
 - [ ] `project.toml`, README and the domain atlas updated; enki card PR opened.
