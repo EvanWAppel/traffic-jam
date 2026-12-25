@@ -34,12 +34,12 @@ review before each merge to `main`. Deadline: live by Sunday 2026-12-27.
 - [x] T-M04 Unit tests: `gapAt`/`speedAt` inverse, no bumper overlap, loop car count, signal cycle
 
 ## G4 · UI (test-first, against goldens)
-- [ ] T-U01 `src/styles.css` ported verbatim plus swatch classes (D-006); `index.html` shell
-- [ ] T-U02 `src/content.ts` (TEXT) and `src/ui/format.ts` (units)
-- [ ] T-U03 Scenery, road and trail renderers; geometry
-- [ ] T-U04 Flow curve SVG and stats sampling
-- [ ] T-U05 Controls, sliders, hash routing, resize, theme observers, frame loop, boot
-- [ ] T-U06 Page golden test: TS page reproduces text, curve and canvas traces
+- [x] T-U01 `src/styles.css` ported verbatim plus swatch classes (D-006); `index.html` shell
+- [x] T-U02 `src/content.ts` (TEXT) and `src/ui/color.ts` (units, color ramp)
+- [x] T-U03 Scenery, road and trail renderers; geometry
+- [x] T-U04 Flow curve SVG and stats sampling
+- [x] T-U05 Controls, sliders, hash routing, resize, theme observers, frame loop, boot
+- [x] T-U06 Page golden test: TS page reproduces text, curve and canvas traces
 
 ## G5 · Launch polish
 - [ ] T-P01 Self-host Overpass (`@fontsource/overpass`, weights 400/600/700/900)
