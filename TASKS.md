@@ -1,3 +1,56 @@
 # TASKS — traffic-jam
 
 `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked.
+
+All groups run **linear** (D-007). There is one branch and one PR per group, and a fresh-context
+review before each merge to `main`. Deadline: live by Sunday 2026-12-27.
+
+## G0 · Requirements
+- [x] T-R01 Interview; PRD, TASKS and DECISIONS drafted 2026-12-24
+- [x] T-R02 Import the artifact as `legacy/index.html` (frozen oracle)
+- [x] T-R03 Switch `CLAUDE.md`/`AGENTS.md` toolchain rules from Python to TypeScript
+- [x] T-R04 Fold in the PR #1 review: harness boot contract, layout stubs, projection, `legacyCompat` (D-008), CSP guard, Node pin
+
+## G1 · Scaffold
+- [ ] T-S01 pnpm + Vite + strict TS + Vitest (jsdom) + Biome; scripts `dev build test lint typecheck check`
+- [ ] T-S02 prek hooks: Biome, tsc, Vitest
+- [ ] T-S03 GitHub Actions CI (lint, typecheck, test, build); make it a required check on `main`
+- [ ] T-S04 `project.toml` `[commands]` to pnpm; Python ignores out, Node ignores in
+- [ ] T-S05 Pin Node (`.node-version`, `engines`) and pnpm (`devEngines`); Vite `assetsInlineLimit: 0`
+
+## G2 · Oracle
+- [ ] T-O01 Sim harness: extract `<script id="sim">`, evaluate in `node:vm` with the export shim, seeded PRNG, page-style step chunking
+- [ ] T-O02 Snapshot projection (explicit field list, missing → `null`, `-0` encoded), JSON round-trip, per-step running hash
+- [ ] T-O03 Sim scenarios: 6 scenes × fix off/on; fix toggled mid-run; mid-run slider changes (flow incl. loop `setCount`, T, v0); pokes
+- [ ] T-O04 Page harness + boot contract shared by legacy and TS: classic scripts in jsdom's realm (TS bundled to an inlined IIFE, CSS inlined); all stubs in `beforeParse` (seeded `window.Math.random`, RAF, `performance.now`, layout sizes at ≥520 and <520, `getBoundingClientRect`, `ResizeObserver`, `matchMedia`, `colorScheme`, recording 2D context incl. offscreen canvas, property sets, `measureText`, `roundRect`); real URL
+- [ ] T-O05 Page scenarios: boot each hash; `hashchange` after boot; fix toggle; poke button and road tap; unit toggle and its `localStorage`; sliders; rate; pause; start over; resize restart (>12 % `roadLen`); narrow width; reduced motion; dark via `matchMedia` and via `data-theme`
+- [ ] T-O06 Record goldens; harness tests assert legacy matches its own goldens
+
+## G3 · Sim (test-first, against goldens)
+- [ ] T-M01 `src/sim/constants.ts`, `scenes.ts`, `rng.ts`
+- [ ] T-M02 `src/sim/sim.ts`: the `Sim` class, typed; operation, `rnd()` and iteration order preserved (ascending lane keys); `legacyCompat` option (D-008)
+- [ ] T-M03 Sim golden test: TS matches every recorded scenario exactly
+- [ ] T-M04 Unit tests: `gapAt`/`speedAt` inverse, no bumper overlap, loop car count, signal cycle
+
+## G4 · UI (test-first, against goldens)
+- [ ] T-U01 `src/styles.css` ported verbatim plus swatch classes (D-006); `index.html` shell
+- [ ] T-U02 `src/content.ts` (TEXT) and `src/ui/format.ts` (units)
+- [ ] T-U03 Scenery, road and trail renderers; geometry
+- [ ] T-U04 Flow curve SVG and stats sampling
+- [ ] T-U05 Controls, sliders, hash routing, resize, theme observers, frame loop, boot
+- [ ] T-U06 Page golden test: TS page reproduces text, curve and canvas traces
+
+## G5 · Launch polish
+- [ ] T-P01 Self-host Overpass (`@fontsource/overpass`, weights 400/600/700/900)
+- [ ] T-P02 Meta description, OG/Twitter meta, favicon; `og:image` from a hand-written SVG via `@resvg/resvg-js`
+- [ ] T-P03 `public/_headers`: strict CSP (self + `static.cloudflareinsights.com` script, `cloudflareinsights.com` connect), HSTS, nosniff, referrer, frame-ancestors
+- [ ] T-P04 Web Analytics beacon with the site token (BLOCKED.md)
+- [ ] T-P05 CSP guard test over `dist/`: no inline script/style, no `style=`/`on*=`, no `data:` URLs
+
+## G6 · Deploy
+- [ ] T-L01 `wrangler.jsonc`: assets `./dist`, custom-domain route, `previews: {}`; `wrangler dev` header check
+- [ ] T-L02 Evan connects the repo in Workers Builds (build `pnpm build`, deploy `npx wrangler deploy`)
+- [ ] T-L03 Evan checks a preview URL by eye on a phone and a desktop
+- [ ] T-L04 curl smoke test of the live domain; record `*.workers.dev` status
+- [ ] T-L05 Update `project.toml` and README; refresh the domain atlas
+- [ ] T-L06 Draft the evanappel.me card PR in enki; Evan merges
