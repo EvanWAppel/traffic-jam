@@ -51,3 +51,8 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 **Chose:** `isScene` checks `Object.hasOwn(TEXT, k)`, so `#toString`, `#constructor` or `#__proto__` fall back to the default scene like any unknown hash.
 **Rejected:** copying legacy, whose `TEXT[h] ? h : ''` accepts inherited keys, then calls `new Sim("toString")` and throws during boot, leaving a blank page.
 **Why:** review of PR #5 found it. Only a hand-typed URL reaches it, and a crash is no behavior worth keeping (D-005). It is outside every golden scenario, so the oracle is unaffected; a unit test pins the fix.
+
+## D-011 · 2026-12-25 · Web Analytics by zone injection, no snippet *(drafted — awaiting Evan's confirmation)*
+**Chose:** no beacon snippet in the page. On Workers, the zone's automatic Web Analytics injects the beacon on the proxied custom domain, and it reports to same-origin `/cdn-cgi/rum`. The CSP allows `static.cloudflareinsights.com` for the script and only `'self'` for connect. This refines D-004.
+**Rejected:** a manual snippet with a site token, which would need `connect-src https://cloudflareinsights.com` and an Evan-only token step.
+**Why:** it is already proven live on federal-budget (its D-010), and review of PR #6 checked the injected tag there: an external module script with its config in `data-cf-beacon`, no inline code. Trade-off: analytics exist only on the proxied custom domain and depend on a zone setting. A `no-transform` cache header would silently switch them off, and the dist test forbids it.

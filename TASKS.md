@@ -42,11 +42,11 @@ review before each merge to `main`. Deadline: live by Sunday 2026-12-27.
 - [x] T-U06 Page golden test: TS page reproduces text, curve and canvas traces
 
 ## G5 · Launch polish
-- [ ] T-P01 Self-host Overpass (`@fontsource/overpass`, weights 400/600/700/900)
-- [ ] T-P02 Meta description, OG/Twitter meta, favicon; `og:image` from a hand-written SVG via `@resvg/resvg-js`
-- [ ] T-P03 `public/_headers`: strict CSP (self + `static.cloudflareinsights.com` script, `cloudflareinsights.com` connect), HSTS, nosniff, referrer, frame-ancestors
-- [ ] T-P04 Web Analytics beacon with the site token (BLOCKED.md)
-- [ ] T-P05 CSP guard test over `dist/`: no inline script/style, no `style=`/`on*=`, no `data:` URLs
+- [x] T-P01 Self-host Overpass (`@fontsource/overpass`, weights 400/600/700/900)
+- [x] T-P02 Meta description, OG/Twitter meta, favicon; `og:image` from a hand-written SVG via `@resvg/resvg-js`
+- [x] T-P03 `public/_headers`: strict CSP (`default-src 'none'`; self + `static.cloudflareinsights.com` script; the zone-injected beacon reports to same-origin `/cdn-cgi/rum`, so `connect-src 'self'`), HSTS, nosniff, referrer, permissions, COOP; immutable `/assets/*` (header set proven live on federal-budget)
+- [x] T-P04 Web Analytics: no token or snippet needed. On Workers the zone's automatic setup injects the beacon on the proxied custom domain (proven on federal-budget, its D-010); verified in T-L04
+- [x] T-P05 CSP guard test over `dist/`: no inline script/style, no `style=`/`on*=`, no `data:` URLs
 
 ## G6 · Deploy
 - [ ] T-L01 `wrangler.jsonc`: assets `./dist`, custom-domain route, `previews: {}`; `wrangler dev` header check

@@ -68,7 +68,8 @@ Changes from the artifact, all chosen in the interview:
 - Drop the `window.claude.hot` hooks and the `claude:search` meta; boot directly (D-004).
 - Self-host Overpass with `@fontsource` instead of Google Fonts (D-004).
 - Add Open Graph and Twitter meta, an `og:image`, a favicon and a meta description (D-004).
-- Add the Cloudflare Web Analytics beacon (D-004).
+- Cloudflare Web Analytics (D-004): on Workers the zone injects the beacon on the proxied custom
+  domain, so the page carries no snippet; the CSP allows the beacon script and same-origin `/cdn-cgi/rum`.
 - Move the map key's inline `style="background:…"` swatches into CSS classes, so the CSP
   needs no `'unsafe-inline'` (D-006). The SVG curve's presentation attributes and CSSOM
   writes such as `canvas.style.height` are allowed under a strict CSP and stay as they are.
@@ -125,8 +126,8 @@ Changes from the artifact, all chosen in the interview:
   connected to GitHub through Workers Builds. `main` deploys to production; PRs get preview URLs
   (`previews: {}`, as in fill-lake-mead D-009). `wrangler.jsonc` routes
   `traffic-jam.evanappel.me` as a custom domain. No API token is stored anywhere. `public/_headers`
-  sets a strict CSP (self plus the analytics beacon), HSTS, nosniff, a referrer policy and
-  `frame-ancestors 'none'`.
+  sets a strict CSP (`default-src 'none'`, self plus the analytics beacon), HSTS, nosniff, a
+  referrer policy, COOP and `frame-ancestors 'none'`.
 - **CSP guard.** A build-output test scans `dist/` for inline `<script>` or `<style>`, `style=`
   and `on*=` attributes, and `data:` URLs. Vite's `assetsInlineLimit` is `0`, so fonts and icons
   stay files that `'self'` allows.
