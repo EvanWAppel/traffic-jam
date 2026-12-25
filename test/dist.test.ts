@@ -34,7 +34,7 @@ beforeAll(async () => {
     process.env.NODE_ENV = env;
   }
   doc = new JSDOM(readFileSync(join(out, "index.html"), "utf8")).window.document;
-});
+}, 30_000);
 afterAll(() => rmSync(out, { recursive: true, force: true }));
 
 describe("CSP guard: the build needs nothing a strict CSP blocks (T-P05)", () => {
@@ -50,6 +50,15 @@ describe("CSP guard: the build needs nothing a strict CSP blocks (T-P05)", () =>
         expect(a, el.outerHTML.slice(0, 80)).not.toBe("style");
         expect(a, el.outerHTML.slice(0, 80)).not.toMatch(/^on/);
       }
+  });
+
+  it("builds no inline styles or handlers at runtime either", () => {
+    // The page writes markup with innerHTML (curve SVG, buttons); a CSP would block these there.
+    for (const [f, t] of text(/\.js$/)) {
+      expect(t, f).not.toMatch(/style=/);
+      expect(t, f).not.toMatch(/\son[a-z]+=/);
+      expect(t, f).not.toMatch(/setAttribute\(\s*["']style/);
+    }
   });
 
   it("inlines no data: URLs and loads nothing third-party", () => {
@@ -72,6 +81,8 @@ describe("launch polish", () => {
       .map(([, t]) => t)
       .join("");
     expect(css).toMatch(/font-family:\s*['"]?Overpass/);
+    // The page's own rule uses it, not just the @font-face declarations.
+    expect(css).toMatch(/body\{[^}]*font:[^;}]*Overpass,"Highway Gothic"/);
   });
 
   it("carries a description, social meta and a favicon (T-P02)", () => {
@@ -94,7 +105,19 @@ describe("launch polish", () => {
 
   it("ships strict security headers (T-P03)", () => {
     const headers = readFileSync(join(out, "_headers"), "utf8");
-    const csp = headers.match(/Content-Security-Policy: (.*)/)?.[1] ?? "";
+    // Parse into rules: a header only counts if it sits indented under the /* path line.
+    const rules = new Map<string, string[]>();
+    let path = "";
+    for (const line of headers.split("\n")) {
+      if (!line.trim() || line.startsWith("#")) continue;
+      if (/^\s/.test(line)) rules.get(path)?.push(line.trim());
+      else {
+        path = line.trim();
+        rules.set(path, []);
+      }
+    }
+    const all = rules.get("/*") ?? [];
+    const csp = all.find((h) => h.startsWith("Content-Security-Policy: "))?.slice(25) ?? "";
     expect(csp).not.toMatch(/unsafe-/);
     expect(csp).toContain("default-src 'none'");
     expect(csp).toContain("script-src 'self' https://static.cloudflareinsights.com;");
@@ -107,13 +130,16 @@ describe("launch polish", () => {
       "frame-ancestors 'none'",
     ])
       expect(csp).toContain(d);
-    expect(headers).not.toMatch(/^\s+Cache-Control:.*no-transform/m);
+    expect([...rules.values()].flat().join("\n")).not.toMatch(/no-transform/);
+    expect(rules.get("/assets/*")).toStrictEqual([
+      "Cache-Control: public, max-age=31536000, immutable",
+    ]);
     for (const h of [
       "Strict-Transport-Security: max-age=31536000; includeSubDomains",
       "Cross-Origin-Opener-Policy: same-origin",
       "X-Content-Type-Options: nosniff",
       "Referrer-Policy: strict-origin-when-cross-origin",
     ])
-      expect(headers).toContain(h);
+      expect(all).toContain(h);
   });
 });
