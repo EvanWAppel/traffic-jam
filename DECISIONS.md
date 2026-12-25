@@ -12,7 +12,7 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 **Rejected:** unit tests against hand-computed expectations only.
 **Why:** a stochastic sim has no hand-computable answer, but `Sim` already takes an injectable `rnd`, so a seed makes it reproducible. Cost: the port has to keep the original order of floating-point operations, and jsdom needs a canvas stub.
 
-## D-003 · 2026-12-24 · Cloudflare Workers static assets via Workers Builds *(confirmed by Evan 2026-12-24)*
+## D-003 · 2026-12-24 · Cloudflare Workers static assets via Workers Builds *(confirmed by Evan 2026-12-24; domain placement and previews amended by D-012)*
 **Chose:** a Worker serving `dist/` as static assets, Git-connected, with the custom domain in `wrangler.jsonc`. Same pattern as reactor-sim and fill-lake-mead.
 **Rejected:** Cloudflare Pages (Cloudflare now routes new Git imports to Workers); Vercel (DNS is already on Cloudflare).
 **Why:** no stored token, PR previews, one vendor. Trade-off: merging to `main` *is* deploying, so the merge is the approval gate, and CI must be a required check (D-007).
@@ -60,4 +60,4 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 ## D-012 · 2026-12-25 · One public address, domain attached in the dashboard *(confirmed by Evan 2026-12-24)*
 **Chose:** `workers_dev: false` and `preview_urls: false`, so `traffic-jam.evanappel.me` is the only public address. Evan attaches the custom domain in the Worker's dashboard rather than through `routes` in `wrangler.jsonc`.
 **Rejected:** keeping workers.dev and per-PR preview URLs, which would allow an eyeball check before the deploy merge; declaring the domain in config, which makes production deploys depend on the Workers Builds token having zone DNS rights.
-**Why:** matches federal-budget (its D-011) and `origin_urls_closed = true` on Evan's other launched sites, and analytics (D-011) see all traffic. Cost: PRs get no preview link, so Evan's visual check (T-L03) happens on the live domain right after the deploy merge. Required CI and the goldens stay the merge gate. This replaces the `previews: {}` plan in the PRD.
+**Why:** matches federal-budget (its D-011; reactor-sim stays open by its own decision), and analytics (D-011) see all traffic. Cost: PRs get no preview link, so Evan's visual check (T-L03) happens on the live domain right after the deploy merge. Required CI and the goldens stay the merge gate. This replaces the `previews: {}` plan in the PRD.
