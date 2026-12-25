@@ -1,0 +1,414 @@
+{
+ "id": "boot-closure",
+ "static": {
+  "text": "How traffic jams start Phantom jamOn-rampClosed laneCrashRubberneckingRed light Two lanes become one at the cones. The queue starts there and its tail grows back up the road. Past the cones, cars speed away freely. Trails: now at the top, 90 seconds ago at the bottommovingslowstoppedone car to follow Detour most of the traffic Make a car brake Pause Start over 1×3×8× mphkm/h Traffic1200 cars an hour per lane Following gap1.2 seconds Speed limit56 mph 8mph average speed600cars an hour leaving, per lane31cars crawling or stopped Why it jamsOne lane cannot carry two lanes of traffic. Everyone who arrives beyond what the open lane can take has to wait, so the queue grows by the difference. Stopping to merge makes it worse, because each car must pull away from a crawl.What helpsOnly sending fewer cars than the open lane can carry will shrink the queue. That is why roadworks run at night and detours are signed miles ahead. Taking turns at the cones keeps the queue shorter and calmer but does not add a lane. Every road has a tipping point Add cars to an open road and more get through, up to a peak. Past the peak, gaps are so short that everyone slows, and each extra car lowers the total. The curve is what these drivers could manage in perfectly steady traffic. The yellow dot is the road above, right now. In stop-and-go traffic it usually drops below the curve, because waves waste road that steady driving would use. 01k2k50100150Cars per km of laneCars an hour, per lanetipping point How true to life is this? The driversEach car follows the Intelligent Driver Model, a standard research model: speed up to the limit, keep a time gap, brake for the car in front. Nothing in the code draws a jam. The evidenceIn 2008, researchers in Japan put 22 cars on a 230-metre circle and asked them to drive steadily. A jam formed with no obstacle. A later test calmed such waves with one controlled car among about 20. The limitsThe road is a few hundred metres, every vehicle is a car, and the drivers are tuned so jams form within a minute or two. Read the patterns as real and the exact numbers as illustrative.",
+  "links": [
+   "Intelligent Driver Model -> https://arxiv.org/abs/cond-mat/0002177",
+   "22 cars on a 230-metre circle -> https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+   "one controlled car -> https://arxiv.org/abs/1705.01693"
+  ],
+  "a11y": [
+   "lang=en",
+   "title=How traffic jams start",
+   "div#tabs role=group label=Scenario",
+   "canvas#road role=img label=Animated road seen from above. Click a car to make it brake.",
+   "canvas#trail role=img label=Space-time diagram: each line is one car's position over the last 90 seconds, red where it stood still.",
+   "section# role=null label=Controls",
+   "div#rate role=group label=Playback speed",
+   "div#unit role=group label=Units",
+   "svg#curve role=img label=Cars per hour against cars per kilometre, with a live dot for the current road"
+  ]
+ },
+ "records": [
+  {
+   "label": "boot",
+   "text": {
+    "watch": "Two lanes become one at the cones. The queue starts there and its tail grows back up the road. Past the cones, cars speed away freely.",
+    "cause": "One lane cannot carry two lanes of traffic. Everyone who arrives beyond what the open lane can take has to wait, so the queue grows by the difference. Stopping to merge makes it worse, because each car must pull away from a crawl.",
+    "cure": "Only sending fewer cars than the open lane can carry will shrink the queue. That is why roadworks run at night and detours are signed miles ahead. Taking turns at the cones keeps the queue shorter and calmer but does not add a lane.",
+    "fix": "Detour most of the traffic",
+    "play": "Pause",
+    "oflow": "1200 cars an hour per lane",
+    "oT": "1.2 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "8",
+    "sq": "600",
+    "ss": "31"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:true",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.2",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#closure",
+   "unit": null,
+   "curve": "ac455075a7c2212c88bbf7e5b08ebfcd8d7869e7039e1694688f4a38a3a76262",
+   "canvases": {
+    "back": {
+     "calls": 623,
+     "hash": "72d641585b356dcd0bf143558c3a4bde272eacedef083cadfc9650a99948f9d7"
+    },
+    "road": {
+     "calls": 1016,
+     "hash": "9144b144c8ff2c11c97b2e06b899dd9c190e4ac72134b0e64255d0342f7502ee"
+    },
+    "trail": {
+     "calls": 18412,
+     "hash": "72a652e0fd17207e6b53c417c2e4d42a0a5e23b2a07b8175d104b76f3e2cdd84"
+    }
+   }
+  },
+  {
+   "label": "1:frames",
+   "text": {
+    "watch": "Two lanes become one at the cones. The queue starts there and its tail grows back up the road. Past the cones, cars speed away freely.",
+    "cause": "One lane cannot carry two lanes of traffic. Everyone who arrives beyond what the open lane can take has to wait, so the queue grows by the difference. Stopping to merge makes it worse, because each car must pull away from a crawl.",
+    "cure": "Only sending fewer cars than the open lane can carry will shrink the queue. That is why roadworks run at night and detours are signed miles ahead. Taking turns at the cones keeps the queue shorter and calmer but does not add a lane.",
+    "fix": "Detour most of the traffic",
+    "play": "Pause",
+    "oflow": "1200 cars an hour per lane",
+    "oT": "1.2 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "7",
+    "sq": "600",
+    "ss": "33"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:true",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.2",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#closure",
+   "unit": null,
+   "curve": "98bf5027bb70d59c07832c12d733b8e285526b3fc5187b2f2b85b6e33d60177f",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 20296,
+     "hash": "1265961c919e7efe92397836e0ad448b230a3b7d71d5c28b9c3b18f2ac899580"
+    },
+    "trail": {
+     "calls": 960,
+     "hash": "dcd2d9bd6788c261a5b30656a0cc3d4ceeda1998b0952aa530dbfcbf8373e43e"
+    }
+   }
+  },
+  {
+   "label": "2:frames",
+   "text": {
+    "watch": "Two lanes become one at the cones. The queue starts there and its tail grows back up the road. Past the cones, cars speed away freely.",
+    "cause": "One lane cannot carry two lanes of traffic. Everyone who arrives beyond what the open lane can take has to wait, so the queue grows by the difference. Stopping to merge makes it worse, because each car must pull away from a crawl.",
+    "cure": "Only sending fewer cars than the open lane can carry will shrink the queue. That is why roadworks run at night and detours are signed miles ahead. Taking turns at the cones keeps the queue shorter and calmer but does not add a lane.",
+    "fix": "Detour most of the traffic",
+    "play": "Pause",
+    "oflow": "1200 cars an hour per lane",
+    "oT": "1.2 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "8",
+    "sq": "600",
+    "ss": "33"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:true",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.2",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#closure",
+   "unit": null,
+   "curve": "7fde528ca3644fc1aada1f9dad8738ff6ffd9524267c5c3e441c1bc5221fc382",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 20628,
+     "hash": "ce995f43b6efe21d01dd5b9ac9894b2a5ae91a120af4252f019ea652d3b1eabd"
+    },
+    "trail": {
+     "calls": 970,
+     "hash": "01ec456a90892775d7e5f2a189c983c407e43d678652d75556766ff600f18794"
+    }
+   }
+  },
+  {
+   "label": "3:click",
+   "text": {
+    "watch": "Two lanes become one at the cones. The queue starts there and its tail grows back up the road. Past the cones, cars speed away freely.",
+    "cause": "One lane cannot carry two lanes of traffic. Everyone who arrives beyond what the open lane can take has to wait, so the queue grows by the difference. Stopping to merge makes it worse, because each car must pull away from a crawl.",
+    "cure": "Only sending fewer cars than the open lane can carry will shrink the queue. That is why roadworks run at night and detours are signed miles ahead. Taking turns at the cones keeps the queue shorter and calmer but does not add a lane.",
+    "fix": "End the detour",
+    "play": "Pause",
+    "oflow": "1200 cars an hour per lane",
+    "oT": "1.2 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "8",
+    "sq": "600",
+    "ss": "33"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:true",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "true"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.2",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#closure",
+   "unit": null,
+   "curve": "7fde528ca3644fc1aada1f9dad8738ff6ffd9524267c5c3e441c1bc5221fc382",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 1054,
+     "hash": "c8e52bcabb490dde0d76adf8baa17c420650bbc65ab8f86c111471bd8c8e86e4"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "4:frames",
+   "text": {
+    "watch": "Two lanes become one at the cones. The queue starts there and its tail grows back up the road. Past the cones, cars speed away freely.",
+    "cause": "One lane cannot carry two lanes of traffic. Everyone who arrives beyond what the open lane can take has to wait, so the queue grows by the difference. Stopping to merge makes it worse, because each car must pull away from a crawl.",
+    "cure": "Only sending fewer cars than the open lane can carry will shrink the queue. That is why roadworks run at night and detours are signed miles ahead. Taking turns at the cones keeps the queue shorter and calmer but does not add a lane.",
+    "fix": "End the detour",
+    "play": "Pause",
+    "oflow": "1200 cars an hour per lane",
+    "oT": "1.2 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "7",
+    "sq": "600",
+    "ss": "35"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:true",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "true"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.2",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#closure",
+   "unit": null,
+   "curve": "f3d6c6bb061be6f9d49d0e67d63e7c0f80fc363d10f964636d2134da7a6075e3",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 20868,
+     "hash": "86a7a4509c7d0f8ac4a9dff6db5dab6108456711489791d0d6d4a4f67d3658fa"
+    },
+    "trail": {
+     "calls": 998,
+     "hash": "2c3e92727476021beb8ec28aa0f92c0bd3f1505f52ebf4c5a904f2ef70077232"
+    }
+   }
+  }
+ ]
+}

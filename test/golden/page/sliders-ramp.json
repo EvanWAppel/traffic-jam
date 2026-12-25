@@ -1,0 +1,570 @@
+{
+ "id": "sliders-ramp",
+ "static": {
+  "text": "How traffic jams start Phantom jamOn-rampClosed laneCrashRubberneckingRed light The highway flows well until ramp traffic squeezes in. Watch where the red starts: at the merge, then spreading back up the highway behind it. Trails: now at the top, 90 seconds ago at the bottommovingslowstoppedone car to follow Turn on a ramp signal Make a car brake Pause Start over 1×3×8× mphkm/h Traffic1300 cars an hour per lane Following gap1.2 seconds Speed limit60 mph 29mph average speed1,380cars an hour leaving, per lane12cars crawling or stopped Why it jamsThe highway was nearly full before the ramp. Each merging car takes a gap someone was using, and the driver behind brakes to rebuild it. Once drivers are stop-and-go, they leave the merge slower than they reached it, so the queue keeps growing.What helpsA ramp signal lets cars on one at a time. Ramp drivers wait, but the highway stays closer to its peak and moves more people overall. Switched on late, it has to drain the existing queue first. Every road has a tipping point Add cars to an open road and more get through, up to a peak. Past the peak, gaps are so short that everyone slows, and each extra car lowers the total. The curve is what these drivers could manage in perfectly steady traffic. The yellow dot is the road above, right now. In stop-and-go traffic it usually drops below the curve, because waves waste road that steady driving would use. 01k2k50100150Cars per km of laneCars an hour, per lanetipping point How true to life is this? The driversEach car follows the Intelligent Driver Model, a standard research model: speed up to the limit, keep a time gap, brake for the car in front. Nothing in the code draws a jam. The evidenceIn 2008, researchers in Japan put 22 cars on a 230-metre circle and asked them to drive steadily. A jam formed with no obstacle. A later test calmed such waves with one controlled car among about 20. The limitsThe road is a few hundred metres, every vehicle is a car, and the drivers are tuned so jams form within a minute or two. Read the patterns as real and the exact numbers as illustrative.",
+  "links": [
+   "Intelligent Driver Model -> https://arxiv.org/abs/cond-mat/0002177",
+   "22 cars on a 230-metre circle -> https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+   "one controlled car -> https://arxiv.org/abs/1705.01693"
+  ],
+  "a11y": [
+   "lang=en",
+   "title=How traffic jams start",
+   "div#tabs role=group label=Scenario",
+   "canvas#road role=img label=Animated road seen from above. Click a car to make it brake.",
+   "canvas#trail role=img label=Space-time diagram: each line is one car's position over the last 90 seconds, red where it stood still.",
+   "section# role=null label=Controls",
+   "div#rate role=group label=Playback speed",
+   "div#unit role=group label=Units",
+   "svg#curve role=img label=Cars per hour against cars per kilometre, with a live dot for the current road"
+  ]
+ },
+ "records": [
+  {
+   "label": "boot",
+   "text": {
+    "watch": "The highway flows well until ramp traffic squeezes in. Watch where the red starts: at the merge, then spreading back up the highway behind it.",
+    "cause": "The highway was nearly full before the ramp. Each merging car takes a gap someone was using, and the driver behind brakes to rebuild it. Once drivers are stop-and-go, they leave the merge slower than they reached it, so the queue keeps growing.",
+    "cure": "A ramp signal lets cars on one at a time. Ramp drivers wait, but the highway stays closer to its peak and moves more people overall. Switched on late, it has to drain the existing queue first.",
+    "fix": "Turn on a ramp signal",
+    "play": "Pause",
+    "oflow": "1300 cars an hour per lane",
+    "oT": "1.2 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "29",
+    "sq": "1,380",
+    "ss": "12"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:true",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.2",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#ramp",
+   "unit": null,
+   "curve": "df5b3ebb669d5ca4e8b9140de944771b1cd3b67af549cfc40067838a3ec93096",
+   "canvases": {
+    "back": {
+     "calls": 450,
+     "hash": "bccb406edc8428e7b6c7fc40a0ad1ab3ac7ab83bc3307a41b189268372a07d4b"
+    },
+    "road": {
+     "calls": 699,
+     "hash": "b6100712e6113b2a6db2c2169970efe09214be85968f0b2a72a949c67e2fa77a"
+    },
+    "trail": {
+     "calls": 9616,
+     "hash": "5ada944283f3243d79ea203669a3b2e76312d87198f8577335490c92335e3f73"
+    }
+   }
+  },
+  {
+   "label": "1:input",
+   "text": {
+    "watch": "The highway flows well until ramp traffic squeezes in. Watch where the red starts: at the merge, then spreading back up the highway behind it.",
+    "cause": "The highway was nearly full before the ramp. Each merging car takes a gap someone was using, and the driver behind brakes to rebuild it. Once drivers are stop-and-go, they leave the merge slower than they reached it, so the queue keeps growing.",
+    "cure": "A ramp signal lets cars on one at a time. Ramp drivers wait, but the highway stays closer to its peak and moves more people overall. Switched on late, it has to drain the existing queue first.",
+    "fix": "Turn on a ramp signal",
+    "play": "Pause",
+    "oflow": "1950 cars an hour per lane",
+    "oT": "1.2 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "29",
+    "sq": "1,380",
+    "ss": "12"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:true",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1.5",
+    "T": "1.2",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#ramp",
+   "unit": null,
+   "curve": "45d96bb2abebf311599bb771a705818775ae311cdd0d103a483321721ec37880",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "2:frames",
+   "text": {
+    "watch": "The highway flows well until ramp traffic squeezes in. Watch where the red starts: at the merge, then spreading back up the highway behind it.",
+    "cause": "The highway was nearly full before the ramp. Each merging car takes a gap someone was using, and the driver behind brakes to rebuild it. Once drivers are stop-and-go, they leave the merge slower than they reached it, so the queue keeps growing.",
+    "cure": "A ramp signal lets cars on one at a time. Ramp drivers wait, but the highway stays closer to its peak and moves more people overall. Switched on late, it has to drain the existing queue first.",
+    "fix": "Turn on a ramp signal",
+    "play": "Pause",
+    "oflow": "1950 cars an hour per lane",
+    "oT": "1.2 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "29",
+    "sq": "1,440",
+    "ss": "11"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:true",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1.5",
+    "T": "1.2",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#ramp",
+   "unit": null,
+   "curve": "6af6cf6f7f4db78ec22eaf792f0f355a37ca3c4d453f87a3c1b0fa999ae506ab",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 10333,
+     "hash": "bd475527b2afe96077fe965f6ff75193f6b8c4deca90464cbeb9a3401dfff920"
+    },
+    "trail": {
+     "calls": 379,
+     "hash": "f816b52e93dec50b7702cb76a67b6cd4267a8a52fb08d9914c4bd347f0d6ac99"
+    }
+   }
+  },
+  {
+   "label": "3:input",
+   "text": {
+    "watch": "The highway flows well until ramp traffic squeezes in. Watch where the red starts: at the merge, then spreading back up the highway behind it.",
+    "cause": "The highway was nearly full before the ramp. Each merging car takes a gap someone was using, and the driver behind brakes to rebuild it. Once drivers are stop-and-go, they leave the merge slower than they reached it, so the queue keeps growing.",
+    "cure": "A ramp signal lets cars on one at a time. Ramp drivers wait, but the highway stays closer to its peak and moves more people overall. Switched on late, it has to drain the existing queue first.",
+    "fix": "Turn on a ramp signal",
+    "play": "Pause",
+    "oflow": "1950 cars an hour per lane",
+    "oT": "0.8 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "29",
+    "sq": "1,380",
+    "ss": "12"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:true",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1.5",
+    "T": "0.8",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#ramp",
+   "unit": null,
+   "curve": "ea80905b8e90cc5a38a943265bcef2240e39a035cf10a0870e3c497b0744c8c6",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "4:frames",
+   "text": {
+    "watch": "The highway flows well until ramp traffic squeezes in. Watch where the red starts: at the merge, then spreading back up the highway behind it.",
+    "cause": "The highway was nearly full before the ramp. Each merging car takes a gap someone was using, and the driver behind brakes to rebuild it. Once drivers are stop-and-go, they leave the merge slower than they reached it, so the queue keeps growing.",
+    "cure": "A ramp signal lets cars on one at a time. Ramp drivers wait, but the highway stays closer to its peak and moves more people overall. Switched on late, it has to drain the existing queue first.",
+    "fix": "Turn on a ramp signal",
+    "play": "Pause",
+    "oflow": "1950 cars an hour per lane",
+    "oT": "0.8 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "29",
+    "sq": "1,440",
+    "ss": "12"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:true",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1.5",
+    "T": "0.8",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#ramp",
+   "unit": null,
+   "curve": "6012e01e40821e943e5529ec7996727416aae3be9082c1269b3202a6617db100",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 10492,
+     "hash": "3ada4b81a26e41630fb292aa3caf085b11e1cc75ac71a8b45767c6c135acadd7"
+    },
+    "trail": {
+     "calls": 420,
+     "hash": "89b5bb5a870b3e5be18019eb26f9bef3ef394b35221ad695516b34e2fcc35353"
+    }
+   }
+  },
+  {
+   "label": "5:input",
+   "text": {
+    "watch": "The highway flows well until ramp traffic squeezes in. Watch where the red starts: at the merge, then spreading back up the highway behind it.",
+    "cause": "The highway was nearly full before the ramp. Each merging car takes a gap someone was using, and the driver behind brakes to rebuild it. Once drivers are stop-and-go, they leave the merge slower than they reached it, so the queue keeps growing.",
+    "cure": "A ramp signal lets cars on one at a time. Ramp drivers wait, but the highway stays closer to its peak and moves more people overall. Switched on late, it has to drain the existing queue first.",
+    "fix": "Turn on a ramp signal",
+    "play": "Pause",
+    "oflow": "1950 cars an hour per lane",
+    "oT": "0.8 seconds",
+    "ov0": "76 mph",
+    "lv": "mph average speed",
+    "sv": "30",
+    "sq": "1,500",
+    "ss": "12"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:true",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1.5",
+    "T": "0.8",
+    "v0": "34"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#ramp",
+   "unit": null,
+   "curve": "a99c0be15286e59a7ba45b5e209e1bbe1cf028df1205d096807ce0ca15b64db0",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "6:frames",
+   "text": {
+    "watch": "The highway flows well until ramp traffic squeezes in. Watch where the red starts: at the merge, then spreading back up the highway behind it.",
+    "cause": "The highway was nearly full before the ramp. Each merging car takes a gap someone was using, and the driver behind brakes to rebuild it. Once drivers are stop-and-go, they leave the merge slower than they reached it, so the queue keeps growing.",
+    "cure": "A ramp signal lets cars on one at a time. Ramp drivers wait, but the highway stays closer to its peak and moves more people overall. Switched on late, it has to drain the existing queue first.",
+    "fix": "Turn on a ramp signal",
+    "play": "Pause",
+    "oflow": "1950 cars an hour per lane",
+    "oT": "0.8 seconds",
+    "ov0": "76 mph",
+    "lv": "mph average speed",
+    "sv": "32",
+    "sq": "1,380",
+    "ss": "12"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:true",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1.5",
+    "T": "0.8",
+    "v0": "34"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#ramp",
+   "unit": null,
+   "curve": "0c30e4bf218f03e52a5cc402dadc702b036e52c92e210a36c42a589e8852cfef",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 10778,
+     "hash": "84121dc8e90b853173f2e10204beae2a1d6afdec7dee27622fedbf6825ffcc49"
+    },
+    "trail": {
+     "calls": 417,
+     "hash": "6aa1c6876877aef336b26a3e0fac80dba224d53570b77849a6e3958e5a697d22"
+    }
+   }
+  }
+ ]
+}

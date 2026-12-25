@@ -1,0 +1,414 @@
+{
+ "id": "boot-crash",
+ "static": {
+  "text": "How traffic jams start Phantom jamOn-rampClosed laneCrashRubberneckingRed light A crash blocks one lane of three. Let the queue build, then clear it. The road is open again, yet cars keep joining the back of the jam. Trails: now at the top, 90 seconds ago at the bottommovingslowstoppedone car to follow Clear the crash Make a car brake Pause Start over 1×3×8× mphkm/h Traffic1600 cars an hour per lane Following gap1.3 seconds Speed limit60 mph 15mph average speed840cars an hour leaving, per lane27cars crawling or stopped Why it jamsLosing one lane costs more than a third of the road, because drivers in the other lanes brake for people cutting in. The queue stores every car that could not get past.What helpsClear it fast. After the lane opens, the queue releases only from its front, while its tail is still catching new arrivals. That is why you can crawl for ages and find nothing at the end: the cause left long before you came. Every road has a tipping point Add cars to an open road and more get through, up to a peak. Past the peak, gaps are so short that everyone slows, and each extra car lowers the total. The curve is what these drivers could manage in perfectly steady traffic. The yellow dot is the road above, right now. In stop-and-go traffic it usually drops below the curve, because waves waste road that steady driving would use. 01k2k50100150Cars per km of laneCars an hour, per lanetipping point How true to life is this? The driversEach car follows the Intelligent Driver Model, a standard research model: speed up to the limit, keep a time gap, brake for the car in front. Nothing in the code draws a jam. The evidenceIn 2008, researchers in Japan put 22 cars on a 230-metre circle and asked them to drive steadily. A jam formed with no obstacle. A later test calmed such waves with one controlled car among about 20. The limitsThe road is a few hundred metres, every vehicle is a car, and the drivers are tuned so jams form within a minute or two. Read the patterns as real and the exact numbers as illustrative.",
+  "links": [
+   "Intelligent Driver Model -> https://arxiv.org/abs/cond-mat/0002177",
+   "22 cars on a 230-metre circle -> https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+   "one controlled car -> https://arxiv.org/abs/1705.01693"
+  ],
+  "a11y": [
+   "lang=en",
+   "title=How traffic jams start",
+   "div#tabs role=group label=Scenario",
+   "canvas#road role=img label=Animated road seen from above. Click a car to make it brake.",
+   "canvas#trail role=img label=Space-time diagram: each line is one car's position over the last 90 seconds, red where it stood still.",
+   "section# role=null label=Controls",
+   "div#rate role=group label=Playback speed",
+   "div#unit role=group label=Units",
+   "svg#curve role=img label=Cars per hour against cars per kilometre, with a live dot for the current road"
+  ]
+ },
+ "records": [
+  {
+   "label": "boot",
+   "text": {
+    "watch": "A crash blocks one lane of three. Let the queue build, then clear it. The road is open again, yet cars keep joining the back of the jam.",
+    "cause": "Losing one lane costs more than a third of the road, because drivers in the other lanes brake for people cutting in. The queue stores every car that could not get past.",
+    "cure": "Clear it fast. After the lane opens, the queue releases only from its front, while its tail is still catching new arrivals. That is why you can crawl for ages and find nothing at the end: the cause left long before you came.",
+    "fix": "Clear the crash",
+    "play": "Pause",
+    "oflow": "1600 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "15",
+    "sq": "840",
+    "ss": "27"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:true",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#crash",
+   "unit": null,
+   "curve": "ce489fd49d5bfcec7f381b407e81d4c2baba9bd9ab0d2e96eb52cae9d9a936d3",
+   "canvases": {
+    "back": {
+     "calls": 651,
+     "hash": "db6f3d2b1d67410ec25be956e4668c7f3ec9a5cc47949fd6541412625f856956"
+    },
+    "road": {
+     "calls": 1125,
+     "hash": "a67e54688a2702cf8c5c9283644b79cea2ed91cc6535a6ca790dac411cf5d30d"
+    },
+    "trail": {
+     "calls": 13288,
+     "hash": "a3dbdb55a1073ef5c3d4ec0187c7ad5c9da34555e41829abf8623539d3057ef3"
+    }
+   }
+  },
+  {
+   "label": "1:frames",
+   "text": {
+    "watch": "A crash blocks one lane of three. Let the queue build, then clear it. The road is open again, yet cars keep joining the back of the jam.",
+    "cause": "Losing one lane costs more than a third of the road, because drivers in the other lanes brake for people cutting in. The queue stores every car that could not get past.",
+    "cure": "Clear it fast. After the lane opens, the queue releases only from its front, while its tail is still catching new arrivals. That is why you can crawl for ages and find nothing at the end: the cause left long before you came.",
+    "fix": "Clear the crash",
+    "play": "Pause",
+    "oflow": "1600 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "15",
+    "sq": "920",
+    "ss": "28"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:true",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#crash",
+   "unit": null,
+   "curve": "c77ff73e524826589f6320b08687b2687b75a1b152216d0ce4b0b821911ba479",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 22547,
+     "hash": "4507a9d33600a8302e0361a6556ffd7525ba180aff52fb4ae63c55c879eb8962"
+    },
+    "trail": {
+     "calls": 846,
+     "hash": "0c5ccdbef53a457f6c8b4c395c2c62e0dde07052707f0261bb1ec5445c807b80"
+    }
+   }
+  },
+  {
+   "label": "2:frames",
+   "text": {
+    "watch": "A crash blocks one lane of three. Let the queue build, then clear it. The road is open again, yet cars keep joining the back of the jam.",
+    "cause": "Losing one lane costs more than a third of the road, because drivers in the other lanes brake for people cutting in. The queue stores every car that could not get past.",
+    "cure": "Clear it fast. After the lane opens, the queue releases only from its front, while its tail is still catching new arrivals. That is why you can crawl for ages and find nothing at the end: the cause left long before you came.",
+    "fix": "Clear the crash",
+    "play": "Pause",
+    "oflow": "1600 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "14",
+    "sq": "880",
+    "ss": "30"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:true",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#crash",
+   "unit": null,
+   "curve": "0243cfca00b8adc62efbd810e14c0b64f974528097e89d22588450d1a8751c5f",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 23235,
+     "hash": "19fd8691b02fb2b15bc28f9dbbe4f206874af375ded57626092d348de750df5f"
+    },
+    "trail": {
+     "calls": 874,
+     "hash": "c110acb9c1065e5d88b460a4f873cd78e67f1730121a76036c0618107c1ae128"
+    }
+   }
+  },
+  {
+   "label": "3:click",
+   "text": {
+    "watch": "A crash blocks one lane of three. Let the queue build, then clear it. The road is open again, yet cars keep joining the back of the jam.",
+    "cause": "Losing one lane costs more than a third of the road, because drivers in the other lanes brake for people cutting in. The queue stores every car that could not get past.",
+    "cure": "Clear it fast. After the lane opens, the queue releases only from its front, while its tail is still catching new arrivals. That is why you can crawl for ages and find nothing at the end: the cause left long before you came.",
+    "fix": "Block the lane again",
+    "play": "Pause",
+    "oflow": "1600 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "14",
+    "sq": "880",
+    "ss": "30"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:true",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "true"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#crash",
+   "unit": null,
+   "curve": "0243cfca00b8adc62efbd810e14c0b64f974528097e89d22588450d1a8751c5f",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 1110,
+     "hash": "33b8d1b50b48a8f1d76a6c1b9bce65bf9718eb927b53e99d343e014ca7270cb6"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "4:frames",
+   "text": {
+    "watch": "A crash blocks one lane of three. Let the queue build, then clear it. The road is open again, yet cars keep joining the back of the jam.",
+    "cause": "Losing one lane costs more than a third of the road, because drivers in the other lanes brake for people cutting in. The queue stores every car that could not get past.",
+    "cure": "Clear it fast. After the lane opens, the queue releases only from its front, while its tail is still catching new arrivals. That is why you can crawl for ages and find nothing at the end: the cause left long before you came.",
+    "fix": "Block the lane again",
+    "play": "Pause",
+    "oflow": "1600 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "14",
+    "sq": "920",
+    "ss": "32"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:true",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "true"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#crash",
+   "unit": null,
+   "curve": "81455859037108a2b16e4d5eea39a56a3c4f1f617f48594ded2525aab0686402",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 22406,
+     "hash": "2657d7439f46d880d3a9323179046caa1edebfcbaa3cd1e253256d17c156f87d"
+    },
+    "trail": {
+     "calls": 852,
+     "hash": "0aa24299380e2de1057e90ed5f784df1e28cfd6cd1c8a442a51b9c28bf2cf4c7"
+    }
+   }
+  }
+ ]
+}

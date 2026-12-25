@@ -1,0 +1,492 @@
+{
+ "id": "dark-media",
+ "static": {
+  "text": "How traffic jams start Phantom jamOn-rampClosed laneCrashRubberneckingRed light The crash is off the road and every lane is open. Drivers slow down to look for a few seconds each, and that alone is enough. Trails: now at the top, 90 seconds ago at the bottommovingslowstoppedone car to follow Put up a screen Make a car brake Pause Start over 1×3×8× mphkm/h Traffic1750 cars an hour per lane Following gap1.3 seconds Speed limit60 mph 13mph average speed1,260cars an hour leaving, per lane0cars crawling or stopped Why it jamsA lane moves fewer cars when each one passes slowly. A short stretch of slow driving limits the whole road, just like a closed lane. Steep hills, sharp bends and sun glare do this too.What helpsHide the view or move the wreck out of sight, and drivers hold their speed. The bottleneck disappears at once, then the queue drains from the front. Every road has a tipping point Add cars to an open road and more get through, up to a peak. Past the peak, gaps are so short that everyone slows, and each extra car lowers the total. The curve is what these drivers could manage in perfectly steady traffic. The yellow dot is the road above, right now. In stop-and-go traffic it usually drops below the curve, because waves waste road that steady driving would use. 01k2k50100150Cars per km of laneCars an hour, per lanetipping point How true to life is this? The driversEach car follows the Intelligent Driver Model, a standard research model: speed up to the limit, keep a time gap, brake for the car in front. Nothing in the code draws a jam. The evidenceIn 2008, researchers in Japan put 22 cars on a 230-metre circle and asked them to drive steadily. A jam formed with no obstacle. A later test calmed such waves with one controlled car among about 20. The limitsThe road is a few hundred metres, every vehicle is a car, and the drivers are tuned so jams form within a minute or two. Read the patterns as real and the exact numbers as illustrative.",
+  "links": [
+   "Intelligent Driver Model -> https://arxiv.org/abs/cond-mat/0002177",
+   "22 cars on a 230-metre circle -> https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+   "one controlled car -> https://arxiv.org/abs/1705.01693"
+  ],
+  "a11y": [
+   "lang=en",
+   "title=How traffic jams start",
+   "div#tabs role=group label=Scenario",
+   "canvas#road role=img label=Animated road seen from above. Click a car to make it brake.",
+   "canvas#trail role=img label=Space-time diagram: each line is one car's position over the last 90 seconds, red where it stood still.",
+   "section# role=null label=Controls",
+   "div#rate role=group label=Playback speed",
+   "div#unit role=group label=Units",
+   "svg#curve role=img label=Cars per hour against cars per kilometre, with a live dot for the current road"
+  ]
+ },
+ "records": [
+  {
+   "label": "boot",
+   "text": {
+    "watch": "The crash is off the road and every lane is open. Drivers slow down to look for a few seconds each, and that alone is enough.",
+    "cause": "A lane moves fewer cars when each one passes slowly. A short stretch of slow driving limits the whole road, just like a closed lane. Steep hills, sharp bends and sun glare do this too.",
+    "cure": "Hide the view or move the wreck out of sight, and drivers hold their speed. The bottleneck disappears at once, then the queue drains from the front.",
+    "fix": "Put up a screen",
+    "play": "Pause",
+    "oflow": "1750 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "13",
+    "sq": "1,260",
+    "ss": "0"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:true",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#gawk",
+   "unit": null,
+   "curve": "1e38fddfc98f3296a7b03baf8e370cf6abe99e182c5e7ad08716ebbd93a7ae41",
+   "canvases": {
+    "back": {
+     "calls": 579,
+     "hash": "475852aaaae6d878f93ffe5266d0654b7a854c496c916dfe19f631351bb4f62e"
+    },
+    "road": {
+     "calls": 1398,
+     "hash": "1c6c6d0047d7f393fae49b80ffdd4e4421d740ef692c651227f84e0d650b02f9"
+    },
+    "trail": {
+     "calls": 18370,
+     "hash": "1a88fb9313de4a8fc426afd4203a1fe62dc0d66bb24b6dbd1ad6e604dfa419fc"
+    }
+   }
+  },
+  {
+   "label": "1:frames",
+   "text": {
+    "watch": "The crash is off the road and every lane is open. Drivers slow down to look for a few seconds each, and that alone is enough.",
+    "cause": "A lane moves fewer cars when each one passes slowly. A short stretch of slow driving limits the whole road, just like a closed lane. Steep hills, sharp bends and sun glare do this too.",
+    "cure": "Hide the view or move the wreck out of sight, and drivers hold their speed. The bottleneck disappears at once, then the queue drains from the front.",
+    "fix": "Put up a screen",
+    "play": "Pause",
+    "oflow": "1750 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "13",
+    "sq": "1,260",
+    "ss": "0"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:true",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#gawk",
+   "unit": null,
+   "curve": "692553ccf354f8764562ffc3c6e0e74609b6c48625c8d838a0b22d40ea8bd9f9",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 13681,
+     "hash": "1d9a56cb3657cb722f607ff2d8978e092ae7eb3f825ff19ffb4a00182b56e326"
+    },
+    "trail": {
+     "calls": 429,
+     "hash": "505c402c5041d101811e529730b7e73f1dde084b5bbf52a2a59df352b95c4a11"
+    }
+   }
+  },
+  {
+   "label": "2:scheme",
+   "text": {
+    "watch": "The crash is off the road and every lane is open. Drivers slow down to look for a few seconds each, and that alone is enough.",
+    "cause": "A lane moves fewer cars when each one passes slowly. A short stretch of slow driving limits the whole road, just like a closed lane. Steep hills, sharp bends and sun glare do this too.",
+    "cure": "Hide the view or move the wreck out of sight, and drivers hold their speed. The bottleneck disappears at once, then the queue drains from the front.",
+    "fix": "Put up a screen",
+    "play": "Pause",
+    "oflow": "1750 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "13",
+    "sq": "1,260",
+    "ss": "0"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:true",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#gawk",
+   "unit": null,
+   "curve": "692553ccf354f8764562ffc3c6e0e74609b6c48625c8d838a0b22d40ea8bd9f9",
+   "canvases": {
+    "back": {
+     "calls": 577,
+     "hash": "1e4d8040700fe2d71feb9fdd3efadbaaad665c9f4950fd02dad3d61cc2c06d51"
+    },
+    "road": {
+     "calls": 1034,
+     "hash": "09a149f541ed5837a106b62aee7b486bdfc3dc3cc4f863c7eb49274bc3885884"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "3:frames",
+   "text": {
+    "watch": "The crash is off the road and every lane is open. Drivers slow down to look for a few seconds each, and that alone is enough.",
+    "cause": "A lane moves fewer cars when each one passes slowly. A short stretch of slow driving limits the whole road, just like a closed lane. Steep hills, sharp bends and sun glare do this too.",
+    "cure": "Hide the view or move the wreck out of sight, and drivers hold their speed. The bottleneck disappears at once, then the queue drains from the front.",
+    "fix": "Put up a screen",
+    "play": "Pause",
+    "oflow": "1750 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "13",
+    "sq": "1,260",
+    "ss": "0"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:true",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#gawk",
+   "unit": null,
+   "curve": "5b2df3f4305725bbebb1ebe3306805b3cb2e15a6492a3b0ebd20a67f81ac63c2",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 5253,
+     "hash": "9ef135bd080189f673e56fd635f741163ca30fa28bcf27b4c3f278d30c0ce21e"
+    },
+    "trail": {
+     "calls": 196,
+     "hash": "49435df9c4d3b936ffd1cfabb8ef5cf82907df902a859a86fcd7efa189822f2b"
+    }
+   }
+  },
+  {
+   "label": "4:scheme",
+   "text": {
+    "watch": "The crash is off the road and every lane is open. Drivers slow down to look for a few seconds each, and that alone is enough.",
+    "cause": "A lane moves fewer cars when each one passes slowly. A short stretch of slow driving limits the whole road, just like a closed lane. Steep hills, sharp bends and sun glare do this too.",
+    "cure": "Hide the view or move the wreck out of sight, and drivers hold their speed. The bottleneck disappears at once, then the queue drains from the front.",
+    "fix": "Put up a screen",
+    "play": "Pause",
+    "oflow": "1750 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "13",
+    "sq": "1,260",
+    "ss": "0"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:true",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#gawk",
+   "unit": null,
+   "curve": "5b2df3f4305725bbebb1ebe3306805b3cb2e15a6492a3b0ebd20a67f81ac63c2",
+   "canvases": {
+    "back": {
+     "calls": 577,
+     "hash": "0721c836181ee2667873273715aa807840a83a3f8377f7fd23579a0f6f6aaf0e"
+    },
+    "road": {
+     "calls": 1393,
+     "hash": "db39d579323297f9f0054021a040dc2160cc034d813d8060f26f71a9276ab2ed"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "5:frames",
+   "text": {
+    "watch": "The crash is off the road and every lane is open. Drivers slow down to look for a few seconds each, and that alone is enough.",
+    "cause": "A lane moves fewer cars when each one passes slowly. A short stretch of slow driving limits the whole road, just like a closed lane. Steep hills, sharp bends and sun glare do this too.",
+    "cure": "Hide the view or move the wreck out of sight, and drivers hold their speed. The bottleneck disappears at once, then the queue drains from the front.",
+    "fix": "Put up a screen",
+    "play": "Pause",
+    "oflow": "1750 cars an hour per lane",
+    "oT": "1.3 seconds",
+    "ov0": "60 mph",
+    "lv": "mph average speed",
+    "sv": "13",
+    "sq": "1,260",
+    "ss": "0"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:false",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:true",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1.3",
+    "v0": "27"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#gawk",
+   "unit": null,
+   "curve": "5b2df3f4305725bbebb1ebe3306805b3cb2e15a6492a3b0ebd20a67f81ac63c2",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 6965,
+     "hash": "a0455bb30b326b4467921fe4c913cef0a121560e1fef99798cf3232d5288f35c"
+    },
+    "trail": {
+     "calls": 241,
+     "hash": "dc9ab56009fc9521f5eb384a3268a235ca60057719aab2e83f44fc2692785603"
+    }
+   }
+  }
+ ]
+}

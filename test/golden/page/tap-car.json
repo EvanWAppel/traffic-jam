@@ -1,0 +1,492 @@
+{
+ "id": "tap-car",
+ "static": {
+  "text": "How traffic jams start Phantom jamOn-rampClosed laneCrashRubberneckingRed light Nothing blocks this road. It is a loop, so cars leaving on the right return on the left. Watch the red bands: cars drive forward, but the jam rolls backward. Trails: now at the top, 90 seconds ago at the bottommovingslowstoppedone car to follow Add a few steady drivers Make a car brake Pause Start over 1×3×8× mphkm/h Traffic26 cars in each lane Following gap1.0 seconds Speed limit56 mph 11mph average speed1,620cars an hour leaving, per lane13cars crawling or stopped Why it jamsOne driver slows a little. The next reacts late and brakes harder, and the one after that harder still, until someone stops. Cars leave the front of the jam one at a time while new ones join the back, so the jam itself travels backward, at about 12 mph (20 km/h) on real roads.What helpsA steady driver holds one even speed and lets the gap ahead stretch and shrink. The gap soaks up the braking, so the wave has nothing to pass on. Longer following gaps for everyone do the same, if there is road to spare. A jam that has already formed takes a minute or two of road time to fade. Every road has a tipping point Add cars to an open road and more get through, up to a peak. Past the peak, gaps are so short that everyone slows, and each extra car lowers the total. The curve is what these drivers could manage in perfectly steady traffic. The yellow dot is the road above, right now. In stop-and-go traffic it usually drops below the curve, because waves waste road that steady driving would use. 01k2k50100150Cars per km of laneCars an hour, per lanetipping point How true to life is this? The driversEach car follows the Intelligent Driver Model, a standard research model: speed up to the limit, keep a time gap, brake for the car in front. Nothing in the code draws a jam. The evidenceIn 2008, researchers in Japan put 22 cars on a 230-metre circle and asked them to drive steadily. A jam formed with no obstacle. A later test calmed such waves with one controlled car among about 20. The limitsThe road is a few hundred metres, every vehicle is a car, and the drivers are tuned so jams form within a minute or two. Read the patterns as real and the exact numbers as illustrative.",
+  "links": [
+   "Intelligent Driver Model -> https://arxiv.org/abs/cond-mat/0002177",
+   "22 cars on a 230-metre circle -> https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+   "one controlled car -> https://arxiv.org/abs/1705.01693"
+  ],
+  "a11y": [
+   "lang=en",
+   "title=How traffic jams start",
+   "div#tabs role=group label=Scenario",
+   "canvas#road role=img label=Animated road seen from above. Click a car to make it brake.",
+   "canvas#trail role=img label=Space-time diagram: each line is one car's position over the last 90 seconds, red where it stood still.",
+   "section# role=null label=Controls",
+   "div#rate role=group label=Playback speed",
+   "div#unit role=group label=Units",
+   "svg#curve role=img label=Cars per hour against cars per kilometre, with a live dot for the current road"
+  ]
+ },
+ "records": [
+  {
+   "label": "boot",
+   "text": {
+    "watch": "Nothing blocks this road. It is a loop, so cars leaving on the right return on the left. Watch the red bands: cars drive forward, but the jam rolls backward.",
+    "cause": "One driver slows a little. The next reacts late and brakes harder, and the one after that harder still, until someone stops. Cars leave the front of the jam one at a time while new ones join the back, so the jam itself travels backward, at about 12 mph (20 km/h) on real roads.",
+    "cure": "A steady driver holds one even speed and lets the gap ahead stretch and shrink. The gap soaks up the braking, so the wave has nothing to pass on. Longer following gaps for everyone do the same, if there is road to spare. A jam that has already formed takes a minute or two of road time to fade.",
+    "fix": "Add a few steady drivers",
+    "play": "Pause",
+    "oflow": "26 cars in each lane",
+    "oT": "1.0 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "11",
+    "sq": "1,620",
+    "ss": "13"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:true",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#phantom",
+   "unit": null,
+   "curve": "5f4aaea384fb03ee8459c335407cd8d4ab2a708f6f8501ee2a4ffe3e2e9e7cf0",
+   "canvases": {
+    "back": {
+     "calls": 623,
+     "hash": "72d641585b356dcd0bf143558c3a4bde272eacedef083cadfc9650a99948f9d7"
+    },
+    "road": {
+     "calls": 1098,
+     "hash": "8e6f03897fa939734849db7f20cbf869ede005ca46b0bd79b09432df59c78085"
+    },
+    "trail": {
+     "calls": 29164,
+     "hash": "f356b97fce3372601a69a7b604874dec82406eed78507fa88d61a140ba4bef91"
+    }
+   }
+  },
+  {
+   "label": "1:frames",
+   "text": {
+    "watch": "Nothing blocks this road. It is a loop, so cars leaving on the right return on the left. Watch the red bands: cars drive forward, but the jam rolls backward.",
+    "cause": "One driver slows a little. The next reacts late and brakes harder, and the one after that harder still, until someone stops. Cars leave the front of the jam one at a time while new ones join the back, so the jam itself travels backward, at about 12 mph (20 km/h) on real roads.",
+    "cure": "A steady driver holds one even speed and lets the gap ahead stretch and shrink. The gap soaks up the braking, so the wave has nothing to pass on. Longer following gaps for everyone do the same, if there is road to spare. A jam that has already formed takes a minute or two of road time to fade.",
+    "fix": "Add a few steady drivers",
+    "play": "Pause",
+    "oflow": "26 cars in each lane",
+    "oT": "1.0 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "11",
+    "sq": "1,680",
+    "ss": "12"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:true",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#phantom",
+   "unit": null,
+   "curve": "99d1e8fb9d1c8bc28af470877de0674365f01bd57813a1ae4ab807ca51264aa4",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 10954,
+     "hash": "01b513e52c742ad814d9ed8a368c3da24b89fc95bea9bf0da99be91925047c2d"
+    },
+    "trail": {
+     "calls": 495,
+     "hash": "88e5818d1dc338a5835459cad37ccf01f63656db1e2b2f47da2784c35681fee5"
+    }
+   }
+  },
+  {
+   "label": "2:tap",
+   "text": {
+    "watch": "Nothing blocks this road. It is a loop, so cars leaving on the right return on the left. Watch the red bands: cars drive forward, but the jam rolls backward.",
+    "cause": "One driver slows a little. The next reacts late and brakes harder, and the one after that harder still, until someone stops. Cars leave the front of the jam one at a time while new ones join the back, so the jam itself travels backward, at about 12 mph (20 km/h) on real roads.",
+    "cure": "A steady driver holds one even speed and lets the gap ahead stretch and shrink. The gap soaks up the braking, so the wave has nothing to pass on. Longer following gaps for everyone do the same, if there is road to spare. A jam that has already formed takes a minute or two of road time to fade.",
+    "fix": "Add a few steady drivers",
+    "play": "Pause",
+    "oflow": "26 cars in each lane",
+    "oT": "1.0 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "11",
+    "sq": "1,680",
+    "ss": "12"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:true",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#phantom",
+   "unit": null,
+   "curve": "99d1e8fb9d1c8bc28af470877de0674365f01bd57813a1ae4ab807ca51264aa4",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 1104,
+     "hash": "d3f3aed53f799f9cc3b8ea2307db65f0e39773d7cb2be8fda1d67a353b29ca32"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "3:frames",
+   "text": {
+    "watch": "Nothing blocks this road. It is a loop, so cars leaving on the right return on the left. Watch the red bands: cars drive forward, but the jam rolls backward.",
+    "cause": "One driver slows a little. The next reacts late and brakes harder, and the one after that harder still, until someone stops. Cars leave the front of the jam one at a time while new ones join the back, so the jam itself travels backward, at about 12 mph (20 km/h) on real roads.",
+    "cure": "A steady driver holds one even speed and lets the gap ahead stretch and shrink. The gap soaks up the braking, so the wave has nothing to pass on. Longer following gaps for everyone do the same, if there is road to spare. A jam that has already formed takes a minute or two of road time to fade.",
+    "fix": "Add a few steady drivers",
+    "play": "Pause",
+    "oflow": "26 cars in each lane",
+    "oT": "1.0 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "11",
+    "sq": "1,620",
+    "ss": "13"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:true",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#phantom",
+   "unit": null,
+   "curve": "37a2865d55546efdc5e6d57d456d82562a57e8403d6cfe2d3ccb5999bf40cbfb",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 11094,
+     "hash": "40d646c13527d8519681f5aad41d859a1d21fbb60c4c73a8b3a378cba4e61e18"
+    },
+    "trail": {
+     "calls": 495,
+     "hash": "44224794f85ec460ffc8facb14fe64ccc69b187f407905f69763907a4c26ff38"
+    }
+   }
+  },
+  {
+   "label": "4:tap",
+   "text": {
+    "watch": "Nothing blocks this road. It is a loop, so cars leaving on the right return on the left. Watch the red bands: cars drive forward, but the jam rolls backward.",
+    "cause": "One driver slows a little. The next reacts late and brakes harder, and the one after that harder still, until someone stops. Cars leave the front of the jam one at a time while new ones join the back, so the jam itself travels backward, at about 12 mph (20 km/h) on real roads.",
+    "cure": "A steady driver holds one even speed and lets the gap ahead stretch and shrink. The gap soaks up the braking, so the wave has nothing to pass on. Longer following gaps for everyone do the same, if there is road to spare. A jam that has already formed takes a minute or two of road time to fade.",
+    "fix": "Add a few steady drivers",
+    "play": "Pause",
+    "oflow": "26 cars in each lane",
+    "oT": "1.0 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "11",
+    "sq": "1,620",
+    "ss": "13"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:true",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#phantom",
+   "unit": null,
+   "curve": "37a2865d55546efdc5e6d57d456d82562a57e8403d6cfe2d3ccb5999bf40cbfb",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 1112,
+     "hash": "b43f14c0568a0929f40a001960bf597ff804c9b14f7db82d61f0f3adbe9c7b88"
+    },
+    "trail": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "5:frames",
+   "text": {
+    "watch": "Nothing blocks this road. It is a loop, so cars leaving on the right return on the left. Watch the red bands: cars drive forward, but the jam rolls backward.",
+    "cause": "One driver slows a little. The next reacts late and brakes harder, and the one after that harder still, until someone stops. Cars leave the front of the jam one at a time while new ones join the back, so the jam itself travels backward, at about 12 mph (20 km/h) on real roads.",
+    "cure": "A steady driver holds one even speed and lets the gap ahead stretch and shrink. The gap soaks up the braking, so the wave has nothing to pass on. Longer following gaps for everyone do the same, if there is road to spare. A jam that has already formed takes a minute or two of road time to fade.",
+    "fix": "Add a few steady drivers",
+    "play": "Pause",
+    "oflow": "26 cars in each lane",
+    "oT": "1.0 seconds",
+    "ov0": "56 mph",
+    "lv": "mph average speed",
+    "sv": "11",
+    "sq": "1,620",
+    "ss": "14"
+   },
+   "pressed": {
+    "tabs": [
+     "Phantom jam:true",
+     "On-ramp:false",
+     "Closed lane:false",
+     "Crash:false",
+     "Rubbernecking:false",
+     "Red light:false"
+    ],
+    "rate": [
+     "1×:false",
+     "3×:true",
+     "8×:false"
+    ],
+    "unit": [
+     "mph:true",
+     "km/h:false"
+    ],
+    "fix": [
+     "false"
+    ]
+   },
+   "sliders": {
+    "flow": "1",
+    "T": "1",
+    "v0": "25"
+   },
+   "sizes": {
+    "road": [
+     2400,
+     400,
+     "200px"
+    ],
+    "trail": [
+     2400,
+     540,
+     "270px"
+    ],
+    "back": [
+     2400,
+     400,
+     "200px"
+    ]
+   },
+   "hash": "#phantom",
+   "unit": null,
+   "curve": "d5069955c780ba4ce41830a5f6d1c4ecc03ffc2c869df31fdb95cad6c7f8a4de",
+   "canvases": {
+    "back": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "road": {
+     "calls": 11168,
+     "hash": "a5c7f9890d3e8a0aa301dd1ff98d7adcb3c4d2a3b570f6f2dd93c8f662e0797e"
+    },
+    "trail": {
+     "calls": 495,
+     "hash": "cf776d56b242e00add7a57d5ae93a796fbbe6074b73e2b5e949c63b3228934bf"
+    }
+   }
+  }
+ ]
+}
