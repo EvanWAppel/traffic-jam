@@ -12,11 +12,11 @@ review before each merge to `main`. Deadline: live by Sunday 2026-12-27.
 - [x] T-R04 Fold in the PR #1 review: harness boot contract, layout stubs, projection, `legacyCompat` (D-008), CSP guard, Node pin
 
 ## G1 · Scaffold
-- [ ] T-S01 pnpm + Vite + strict TS + Vitest (jsdom) + Biome; scripts `dev build test lint typecheck check`
-- [ ] T-S02 prek hooks: Biome, tsc, Vitest
-- [ ] T-S03 GitHub Actions CI (lint, typecheck, test, build); make it a required check on `main`
-- [ ] T-S04 `project.toml` `[commands]` to pnpm; Python ignores out, Node ignores in
-- [ ] T-S05 Pin Node (`.node-version`, `engines`) and pnpm (`devEngines`); Vite `assetsInlineLimit: 0`
+- [x] T-S01 pnpm + Vite + strict TS + Vitest (jsdom) + Biome; scripts `dev build test lint typecheck check`
+- [x] T-S02 prek hooks: Biome, tsc, Vitest
+- [~] T-S03 GitHub Actions CI (lint, typecheck, test, build); make it a required check on `main` (after the first run on this PR)
+- [x] T-S04 `project.toml` `[commands]` to pnpm; Python ignores out, Node ignores in
+- [x] T-S05 Pin Node (`.node-version`, `engines`) and pnpm (`packageManager` only); Vite `assetsInlineLimit: 0`
 
 ## G2 · Oracle
 - [ ] T-O01 Sim harness: extract `<script id="sim">`, evaluate in `node:vm` with the export shim, seeded PRNG, page-style step chunking

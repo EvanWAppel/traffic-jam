@@ -1,0 +1,6 @@
+{
+  // Browser code: no Node globals, so process/Buffer in src/ fail typecheck.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["vite/client"] },
+  "include": ["src"]
+}
