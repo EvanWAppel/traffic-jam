@@ -50,8 +50,8 @@ review before each merge to `main`. Deadline: live by Sunday 2026-12-27.
 
 ## G6 · Deploy
 - [x] T-L01 `wrangler.jsonc`: assets `./dist`, no script, workers.dev and preview URLs off (D-012); wrangler pinned; `test/deploy.test.ts`; `wrangler dev` curl check of every header on `/`, `/assets/*`, `og.png` and the 404
-- [ ] T-L02 Evan merges #1–#7 in order, connects the repo in Workers Builds and attaches `traffic-jam.evanappel.me` in the dashboard (BLOCKED.md)
+- [x] T-L02 Evan merges #1–#7 in order, connects the repo in Workers Builds and attaches `traffic-jam.evanappel.me` in the dashboard (BLOCKED.md)
 - [ ] T-L03 Evan checks the live domain by eye on a phone and a desktop
-- [ ] T-L04 curl smoke test of the live domain: headers on `/`, `/assets/*`, the 404; HTTP→HTTPS; injected beacon present, no other injected script; `*.workers.dev` closed
+- [x] T-L04 curl smoke test of the live domain, done 2026-12-26: `/` 200 with the full `_headers` set; hashed JS `immutable`; CSS, woff2, og.png and favicon served from self with the right types; `/nope` 404 with the CSP; `/index.html` 307 → `/`; HTTP 301 → HTTPS; the only injected script is the Web Analytics beacon; `traffic-jam.appelew.workers.dev` 404. The first Workers Build failed because the build command was empty; fixed in the dashboard to `pnpm build`
 - [ ] T-L05 Update `project.toml` (`origin_urls_closed`, `verified`) and README; refresh the domain atlas
 - [ ] T-L06 Draft the evanappel.me card PR in enki; Evan merges

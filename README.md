@@ -2,7 +2,7 @@
 
 How traffic jams start: six scenarios (phantom jam, on-ramp, closed lane, crash, rubbernecking,
 red light) on a simulated road, with a scrolling space-time trail, sliders and a fix to switch
-on for each. Live at <https://traffic-jam.evanappel.me> once deployed.
+on for each. Live at <https://traffic-jam.evanappel.me>.
 
 A TypeScript port of a claude.ai artifact, which lives frozen at `legacy/index.html`. The port is
 proven faithful against that file. Think of tracing paper: the original stays underneath, and
