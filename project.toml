@@ -14,7 +14,7 @@ verified = true
 host = "self"                  # Cloudflare Workers static assets via Workers Builds (D-003); enum has no cloudflare value, as federal-budget
 services = ["traffic-jam"]     # Worker name; custom domain attached in the dashboard (D-012)
 domain = "traffic-jam.evanappel.me"
-origin_urls_closed = "unknown" # workers_dev/preview_urls off in config; curl-verify after launch (T-L04)
+origin_urls_closed = true      # traffic-jam.appelew.workers.dev returns 404 (2026-12-26, T-L04)
 
 [auth]
 scheme = "none"
